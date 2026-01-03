@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="80" viewBox="0 0 260 80">
+  <!-- Background -->
+  <rect width="260" height="80" fill="#000000"></rect>
+
+  <!-- DoorDash Logo Icon -->
+  <g transform="translate(15, 22) scale(1.1)">
+    <path d="M0 11.5C0 5.15 5.15 0 11.5 0H70L58.5 11.5H11.5C9.57 11.5 8 13.07 8 15C8 16.93 9.57 18.5 11.5 18.5H51.2L39.7 30H11.5C5.15 30 0 24.85 0 18.5V11.5Z" fill="#ffffff"></path>
+  </g>
+
+  <!-- Text: doordash (moved closer) -->
+  <text x="95" y="52" font-family="Inter, Arial, Helvetica, sans-serif" font-weight="700" font-size="34" fill="#ffffff">
+    doordash
+  </text>
+</svg>

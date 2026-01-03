@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1920" height="768" viewBox="0 0 1920 768" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="bggrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3f4c57" stop-opacity="1"/>
+      <stop offset="55%" stop-color="#aeb7bd" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
+    </linearGradient>
+
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18" result="b"/>
+      <feBlend in="SourceGraphic" in2="b"/>
+    </filter>
+
+    <linearGradient id="linegrad" x1="0" x2="1">
+      <stop offset="0%" stop-color="#c9d6df"/>
+      <stop offset="100%" stop-color="#e6eef3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background gradient -->
+  <rect width="100%" height="100%" fill="url(#bggrad)"/>
+
+  <!-- Subtle vignette -->
+  <rect width="100%" height="100%" fill="black" opacity="0.03"/>
+
+  <!-- Header -->
+  <g font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <text x="960" y="100" fill="#00b4ff" font-size="14" font-weight="700" letter-spacing="6">OUR ROADMAP</text>
+    <text x="960" y="180" fill="#ffffff" font-size="56" font-weight="800">Bigtech Strategy And</text>
+    <text x="960" y="240" fill="#00b4ff" font-size="56" font-weight="800">Project Plan</text>
+  </g>
+
+  <!-- Timeline base line -->
+  <line x1="150" y1="360" x2="1770" y2="360" stroke="url(#linegrad)" stroke-width="8" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Markers: positions -->
+  <!-- Q1 -->
+  <g>
+    <circle cx="300" cy="320" r="12" fill="#39c0ff" stroke="#ffffff" stroke-width="3"/>
+    <line x1="300" y1="332" x2="300" y2="470" stroke="#39c0ff" stroke-width="2" opacity="0.6"/>
+    <text x="300" y="500" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#ffffff" text-anchor="middle">Concept</text>
+    <text x="300" y="525" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#cfd8dc" text-anchor="middle">EVM support · Proof of indexing</text>
+  </g>
+
+  <!-- Q2 -->
+  <g>
+    <circle cx="520" cy="340" r="12" fill="#ff5fa8" stroke="#ffffff" stroke-width="3"/>
+    <line x1="520" y1="352" x2="520" y2="470" stroke="#ff5fa8" stroke-width="2" opacity="0.6"/>
+    <text x="520" y="500" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#ffffff" text-anchor="middle">Research</text>
+    <text x="520" y="525" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#cfd8dc" text-anchor="middle">Builders program · SDK</text>
+  </g>
+
+  <!-- Q3 -->
+  <g>
+    <circle cx="820" cy="340" r="12" fill="#ffa200" stroke="#ffffff" stroke-width="3"/>
+    <line x1="820" y1="352" x2="820" y2="470" stroke="#ffa200" stroke-width="2" opacity="0.6"/>
+    <text x="820" y="500" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#ffffff" text-anchor="middle">App Beta Test</text>
+    <text x="820" y="525" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#cfd8dc" text-anchor="middle">Public testnet · Explorer</text>
+  </g>
+
+  <!-- Q4 -->
+  <g>
+    <circle cx="1100" cy="320" r="12" fill="#64d46b" stroke="#ffffff" stroke-width="3"/>
+    <line x1="1100" y1="332" x2="1100" y2="470" stroke="#64d46b" stroke-width="2" opacity="0.6"/>
+    <text x="1100" y="500" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#ffffff" text-anchor="middle">Token Test</text>
+    <text x="1100" y="525" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#cfd8dc" text-anchor="middle">Token generation · Testnet</text>
+  </g>
+
+  <!-- Q5 -->
+  <g>
+    <circle cx="1360" cy="340" r="12" fill="#2f8cff" stroke="#ffffff" stroke-width="3"/>
+    <line x1="1360" y1="352" x2="1360" y2="470" stroke="#2f8cff" stroke-width="2" opacity="0.6"/>
+    <text x="1360" y="500" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#ffffff" text-anchor="middle">Alpha Test</text>
+    <text x="1360" y="525" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#cfd8dc" text-anchor="middle">Foundation launch · Liquidity</text>
+  </g>
+
+  <!-- Q6 -->
+  <g>
+    <circle cx="1620" cy="340" r="12" fill="#ff7aa3" stroke="#ffffff" stroke-width="3"/>
+    <line x1="1620" y1="352" x2="1620" y2="470" stroke="#ff7aa3" stroke-width="2" opacity="0.6"/>
+    <text x="1620" y="500" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#ffffff" text-anchor="middle">Operational</text>
+    <text x="1620" y="525" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#cfd8dc" text-anchor="middle">Mainnet · Launch</text>
+  </g>
+
+  <!-- faint circles behind for depth -->
+  <g opacity="0.08" filter="url(#soft)">
+    <circle cx="300" cy="320" r="120" fill="#39c0ff"/>
+    <circle cx="1100" cy="320" r="120" fill="#64d46b"/>
+    <circle cx="1620" cy="320" r="120" fill="#ff7aa3"/>
+  </g>
+
+  <!-- footer subtle -->
+  <text x="960" y="740" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#94a3b8" text-anchor="middle">Generated SVG - simplified background & roadmap</text>
+</svg>

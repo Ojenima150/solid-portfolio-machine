@@ -1,0 +1,70 @@
+<!-- <link rel="stylesheet" href="/css/styles.css"> -->
+<link rel="stylesheet" href="/css/cvc.css">
+
+    <%- include('../../partials/header') %>
+
+<div class="certificate-container">
+
+    <h1>.CERITFICATES AWARDED.</h1>
+
+    <div class="cert-grid" id="certificateList">
+      <!-- Certificates will be inserted dynamically from JavaScript -->
+    </div>
+
+  </div>
+
+
+
+
+
+
+
+
+
+  <script>
+  async function loadCertificates() {
+    try {
+      const res = await fetch('/api/certificates');
+      const certs = await res.json();
+
+      const box = document.getElementById('certificateList');
+      box.innerHTML = certs.map(c => `
+        <div class="cert-card">
+          <img src="/uploads/${c.image}" alt="${c.title}">
+          <h3>${c.title}</h3>
+          <p>${c.institution}</p>
+          <small>${c.end_date || ''}</small>
+          ${c.link ? `<a href="${c.link}" target="_blank">View</a>` : ''}
+        </div>
+      `).join('');
+    } catch (err) {
+      console.error('Failed to load certificates', err);
+    }
+  }
+
+  loadCertificates();
+  </script>
+
+
+<!-- 
+ <script>
+    async function loadCertificates() {
+      const res = await fetch('/api/certificates');
+      const certs = await res.json();
+
+      const box = document.getElementById('certificateList');
+      box.innerHTML = certs.map(c => `
+        <div class="cert-card">
+          <img src="/uploads/${c.image}" alt="${c.title}">
+          <h3>${c.title}</h3>
+          <p>${c.institution}</p>
+          <small>${c.end_date || ''}</small>
+          ${c.link ? `<a href="${c.link}" target="_blank">View</a>` : ''}
+        </div>
+      `).join('');
+    }
+
+    loadCertificates();
+</script> -->
+
+    <%- include('../../partials/footer') %>

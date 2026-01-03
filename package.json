@@ -1,0 +1,36 @@
+{
+  "name": "rojr-portfolio",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A portfolio application built with Node.js and Express, using EJS for templating.",
+  "main": "src/server.js",
+ "scripts": { 
+    "start": "node src/server.js", 
+    "dev": "nodemon src/server.js"
+ },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "bcryptjs": "^3.0.3",
+    "body-parser": "^1.19.0",
+    "connect-flash": "^0.1.1",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^8.6.0",
+    "ejs": "^3.1.10",
+    "express": "^4.22.1",
+    "express-session": "^1.18.2",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.10.1",
+    "multer": "^2.0.2",
+    "nodemailer": "^7.0.11",
+    "passport": "^0.4.1",
+    "passport-local": "^1.0.0",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.7"
+  },
+  "engines": {
+    "node": ">=14"
+  },
+  "license": "MIT"
+}

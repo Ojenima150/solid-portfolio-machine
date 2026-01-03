@@ -1,0 +1,121 @@
+<%- include('../../partials/header') %>
+ 
+
+  <style>
+    main {
+      /* height: 100vh; */
+       padding: 2rem 1rem;
+      /* font-family: Arial, sans-serif; */
+      /* background: #f8f9fa; */
+      padding: 40px;
+    }
+    .container {
+      /* height: 100vh; */
+      max-width: 500px;
+      margin: auto;
+      background: #fff;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #007bff;
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    textarea, select, input {
+      width: 100%;
+      margin-top: 5px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      margin-top: 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+
+    
+  </style>
+
+
+ 
+
+<main>
+  <div class="container">
+    <h2>⭐ Leave a Rate & Reference</h2>
+
+    <form id="rateForm">
+      <label>Your Name</label>
+      <input type="text" name="name" required>
+
+      <label>Rate My Work</label>
+      <select name="rating" required>
+        <option value="">Select Rating</option>
+        <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+        <option value="4">⭐⭐⭐⭐ Good</option>
+        <option value="3">⭐⭐⭐ Average</option>
+        <option value="2">⭐⭐ Poor</option>
+        <option value="1">⭐ Very Poor</option>
+      </select>
+
+      <label>Write a Reference</label>
+      <textarea name="reference" rows="4" required></textarea>
+
+      <button type="submit">Submit Rating</button>
+    </form>
+
+    <p id="status"></p>
+  </div>
+</main>
+
+<script>
+  const form = document.getElementById('rateForm');
+  const status = document.getElementById('status');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const data = Object.fromEntries(new FormData(form));
+
+    const res = await fetch('/api/rate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+
+    const result = await res.json();
+
+    status.textContent = result.success
+      ? 'Thank you for your feedback ⭐'
+      : 'Failed to submit ❌';
+
+    if (result.success) form.reset();
+  });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+    <%- include('../../partials/footer') %>

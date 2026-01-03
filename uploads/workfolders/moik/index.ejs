@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>HunbleFX</title>
+ <link rel="stylesheet" href="/css/index.css">
+<link rel="stylesheet" href="/css/index2.css">
+
+</head>
+
+<body>
+ 
+  <!-- Success / Error Message -->
+    <% if (typeof successMsg !== 'undefined') { %>
+      <div class="alert success"><%= successMsg %></div>
+    <% } %>
+
+    <% if (typeof errorMsg !== 'undefined') { %>
+      <div class="alert error"><%= errorMsg %></div>
+    <% } %>
+
+
+  <header>
+    <a href="/" class="logo">
+    <img src="/home_asset/svg/HunbleFX -svg.svg" alt="FXLogo" />
+    </a>
+
+    <nav>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/Contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="/auth/login"> 
+      <button class="login-btn">LOGIN</button>
+    </a>
+  </header>   
+
+<section class="hero-wrap">
+
+  <!-- SVG WITH RESCALED CURVE TO MATCH SHORTER HEIGHT -->
+  <svg class="hero-clip-svg" viewBox="0 0 1920 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="blob-clip">
+        <!-- Adjusted blob to match reduced height perfectly -->
+        <path d="
+          M 1920 40 
+          L 1850 90 
+          L 1700 150 
+          L 1650 20 
+          L 1500 45
+          L 1400 88 
+          L 1280 120
+          L 1100 195
+          L 990 210
+          L 780 212
+          L 630 245
+          L 540 310
+          L 400 360
+          L 290 420
+          L 220 505
+          L 180 560
+          L 160 600
+          L 0 600 
+          L 0 0 
+          L 1920 0 Z"/>
+      </clipPath>
+    </defs>
+
+    <!-- BACKGROUND IMAGE INSIDE THE CURVE -->
+    <image href="bg-blob.jpg"
+           x="0" y="0" width="100%" height="100%"
+           preserveAspectRatio="xMidYMid slice"
+           clip-path="url(#blob-clip)" />
+
+    <!-- DARK FILL BACKUP -->
+    <path d="
+          M 1920 40 
+          L 1850 90 
+          L 1700 150 
+          L 1650 20 
+          L 1500 45
+          L 1400 88 
+          L 1280 120
+          L 1100 195
+          L 990 210
+          L 780 212
+          L 630 245
+          L 540 310
+          L 400 360
+          L 290 420
+          L 220 505
+          L 180 560
+          L 160 600
+          L 0 600 
+          L 0 0 
+          L 1920 0 Z"
+      fill="#00162b" fill-opacity="0.98"/>
+  </svg>
+
+  <div class="hero-content">
+    <h1>Welcome to HunbleFX: Your Gateway to<br>Smart Stock and Crypto Investing</h1>
+
+    <img class="tablet" src="/home_asset/images/banner_img.png" alt="tablet">
+  </div>
+
+  <div class="scroll-indicator">SCROLL DOWN</div>
+</section>
+
+  <section class="features">
+      <div class="feature-box">
+        <img src="/home_asset/svg/mark svg.svg" alt="Trading Signal" class="icon">
+        <h3>Trading Signal</h3>
+        <p>Get free signal to make profit, Protection against DDoS attacks, full data encryption.</p>
+      </div>
+
+      <div class="feature-box">
+        <img src="/home_asset/svg/usd-circle (1).svg" alt="Lifetime free transaction" class="icon">
+        <h3>Lifetime free transaction</h3>
+        <p>Add new trending and rare artwork to your collection.</p>
+      </div>
+
+      <div class="feature-box">
+        <img src="/home_asset/svg/padlock.svg" alt="World Coverage" class="icon">
+        <h3>World Coverage</h3>
+        <p>Providing services in 99% countries around all the globe.</p>
+      </div>
+
+      <div class="feature-box">
+        <img src="/home_asset/svg/yin-yang.svg" alt="Cost Efficiency" class="icon">
+        <h3>Cost Efficiency</h3>
+        <p>Reasonable trading fees for takers and all market makers.</p>
+      </div>
+  </section> 
+
+
+  <div class="svg-box">
+
+  <!-- Floating moon -->
+  <img src="/home_asset/svg/moon.svg" class="moon" />
+
+  <div class="top-section">
+    <div class="fire">🔥</div>
+    <div class="title">Welcome To VotalityFX</div>
+
+    <div class="progress-box">
+      <div class="labels">
+        <span style="color:#00c8ff;">PRE SALE</span>
+        <span style="color:#ffb037;">SOFT CAP</span>
+        <span style="color:#37ff8b;">BONUS</span>
+      </div>
+
+      <div class="progress-line">
+        <div class="progress-dot"></div>
+      </div>
+
+      <div class="progress-text">65% TARGET RAISED — 1 ETH = $1000 = 3177.38 CIC</div>
+    </div>
+  </div>
+
+  <div class="timer-container">
+    <div class="ico-title">ICO Will Start In..</div>
+    <div class="timer">
+      <div id="ti-box" class="time-box">00<div class="time-label">Days</div></div>
+      <div id="ti-box2" class="time-box">00<div class="time-label">Hour</div></div>
+      <div id="ti-box3" class="time-box">00<div class="time-label">Minute</div></div>
+      <div id="ti-box4" class="time-box">00<div class="time-label">Second</div></div>
+    </div>
+  </div>
+</div>
+
+<selection class="get-started">
+    <div class="left-start">
+      <img class="big-svg" src="/home_asset/svg/start.svg" alt="Main SVG">
+      <img class="small-svg overlay" src="/home_asset/svg/start.svg" alt="Small SVG">
+    </div>
+
+    <div class="right-start">
+      <h2>MULTIPLE OPTIONS TRADING</h2>
+      <p>
+        HunbleFX, your ultimate destination for multiple options trading. 
+        As a leading broker designer, we are dedicated to providing you with a 
+        seamless and intuitive trading experience. With a wide range of options 
+        available, you can explore various investment strategies and take advantage 
+        of market opportunities.
+      </p>
+    <a href="/auth/register"> 
+        <button class="Regst-btn">Register</button>
+    </a>
+    </div>
+
+</selection>
+
+<selection class="svg-cosid">
+    <div class="partners-section">
+
+        <h3>OUR TOP PARTNER</h3>
+
+        <div class="partner-grid">
+            
+            <!-- Row 1 -->
+            <div class="partner-box"><a href="#"><img src="/home_asset/logo/catalog.jpg" alt="Catalog"></div></a>
+            <div class="partner-box"><a href="#"><img src="/home_asset/logo/calendly.jpg" alt="Calendly"></div></a>
+            <div class="partner-box"><a href="#"><img src="/home_asset/logo/monday.jpg" alt="Monday"></div></a>
+            <div class="partner-box"><a href="#"><img src="/home_asset/svg/github.svg" alt="GitHub"></div></a>
+
+            <!-- Row 2 -->
+            <div class="partner-box"><a href="./index.html"><img src="/home_asset/svg/lattice.svg" alt="Lattice"></div></a>
+            <div class="partner-box"><a href="#"><img src="/home_asset/svg/trustpilot.svg" alt="Trustpilot"></div></a>
+            <div class="partner-box"><a href="#"><img src="/home_asset/svg/doordash.svg" alt="DoorDash"></div></a>
+            <div class="partner-box"><a href="#"><img src="/home_asset/svg/monzo.svg" alt="Monzo"></div></a>
+
+        </div>
+
+    </div>
+</selection>
+
+
+<selection class="get-started">
+    <div class=>
+      <img src="/home_asset/images/compute.png" alt="compute network" class="big-svg">
+
+      <img class="small-svg overlay" src="/home_asset/svg/start.svg" alt="Small SVG">
+
+    </div>
+
+    <div class="right-start">
+      <h3 class="part6">who are we?</h3>
+      <h2>Advanced Trading Tools</h2>
+      <p>
+        To enhance your trading experience, we provide a suite of advanced trading tools and features. 
+        Our user-friendly interface allows you to easily navigate the platform, execute trades, and monitor 
+        your portfolio in real time. You can access comprehensive charts, technical indicators, and analysis 
+        tools to make informed trading decisions. Additionally, our platform offers risk management features, 
+        including stop-loss and take-profit orders, to help you control and protect your investments.
+      </p>
+      <a href="/auth/Login">
+        <button class="Regst-btn">LOGIN HERE</button>
+      </a>
+    </div>
+
+</selection>
+
+<div class="left-partial">
+        <h3 class="part6">who are we?</h3>
+
+        <h2 class="DOWN-below">Why choose our HunbleFX</h2>
+
+    <div class="cards">
+      <div class="card">Mobile payment make easy</div>
+      <div class="card">Protect the identity</div>
+      <div class="card">Secure your data</div>
+      <div class="card">Fast verification</div>
+      <div class="card">Lifertime free  transaction</div>
+       <div class="card">Security & control over money</div>   
+    </div>
+</div>
+
+<section class="hero">
+
+<section class="token-section">
+
+  <div class="content-left">
+  
+  <div class="tabs">
+    <span class="tab active" data-target="funding">FUNDING ALLOCATION</span>
+    <span class="tab" data-target="token">TOKEN ALLOCATION</span>
+  </div>
+
+  <!-- Funding Allocation Text -->
+  <div id="funding" class="rate-box show">
+    <h1>2 CNL =</h1>
+    <h2>0.0263 BTC</h2>
+  </div>
+
+  <!-- Token Allocation Text -->
+  <div id="token" class="rate-box">
+    <h1>1 BTC =</h1>
+    <h2>$16,667.70</h2>
+  </div>
+
+  <p>
+    The World’s Trading Platform That Offers Rewards and helps investors
+    to easily purchase and sell their tokens.
+  </p>
+  <a href="/auth/Login">
+      <button class="buy-btn">BUY NOW</button>
+  </a>
+</div>
+
+
+  <div class="content-right">
+    <div class="chart-container">
+      <img src="/home_asset/svg/token_chart_clean.svg" class="chart-img" />
+    </div>
+
+    <div class="legend">
+      <div><span class="dot green"></span> Contingency: 70%</div>
+      <div><span class="dot lightgreen"></span> Investor: 30%</div>
+      <div><span class="dot blue"></span> Legal & Regulation: 10%</div>
+      <div><span class="dot pink"></span> Business Development: 10%</div>
+      <div><span class="dot orange"></span> Poland: 8%</div>
+      <div><span class="dot skyblue"></span> Czech Republic: 15%</div>
+    </div>
+  </div>
+</section>
+
+</section>
+
+
+
+
+<!-- <section class="roadmap-section"> -->
+    <section id="roadmap" class="roadmap-area">
+        <div class="container custom-container-two">
+            <div class="row justify-content-center">
+                <div class="col-xl-5 col-lg-8">
+                    <div class="section-title text-center mb-60">
+                        <span class="sub-title">OUr Roadmap</span>
+                        <h2 class="title">Bigtech Strategy and <br> Project
+                            <span>Plan</span></h2></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="bt-roadmap_x">
+                        <div class="bt-roadmap-wrap">
+
+                            <div class="bt-roadmap-item">
+                                <span class="roadmap-title">Mid of Q1 2021</span>
+                                <div class="roadmap-content">
+                                    <span class="dot"></span>
+                                    <h4 class="title">Concept</h4>
+                                    <span>EVM support for parthians</span>
+                                    <span>SubQuery Academy</span>
+                                    <span>Proof of indexing</span></div>
+                            </div>
+                            <div class="bt-roadmap-item">
+                                <span class="roadmap-title">Mid of Q2 2021</span>
+                                <div class="roadmap-content">
+                                    <span class="dot"></span>
+                                    <h4 class="title">Research</h4>
+                                    <span>SubQuery Builders/Grants Program</span>
+                                    <span>SQT Network contract internal MVP</span>
+                                    <span>Coordinator and client SDK</span></div>
+                            </div>
+                            <div class="bt-roadmap-item">
+                                <span class="roadmap-title">Mid of Q3 2021</span>
+                                <div class="roadmap-content">
+                                    <span class="dot"></span>
+                                    <h4 class="title">App beta test</h4>
+                                    <span>Public testnet launch</span>
+                                    <span>SubQuery Network Explorer and dApp</span>
+                                    <span>Point-in-time indexing</span></div>
+                            </div>
+                            <div class="bt-roadmap-item">
+                                <span class="roadmap-title">Mid of Q4 2021</span>
+                                <div class="roadmap-content">
+                                    <span class="dot"></span>
+                                    <h4 class="title">Token Test</h4>
+                                    <span>SQT token generation event</span>
+                                    <span>Public incentivize testnet launch</span>
+                                    <span>Data traffic insights and reporting</span></div>
+                            </div>
+                            <div class="bt-roadmap-item">
+                                <span class="roadmap-title">Mid of Q5 2022</span>
+                                <div class="roadmap-content">
+                                    <span class="dot"></span>
+                                    <h4 class="title">Alpha test</h4>
+                                    <span>Launch of the SubQuery Foundation</span>
+                                    <span>Finalise research for other Layer-1 chains</span>
+                                    <span>Liquidity mining program</span></div>
+                            </div>
+                            <div class="bt-roadmap-item">
+                                <span class="roadmap-title">Mid of Q6 2022</span>
+                                <div class="roadmap-content">
+                                    <span class="dot"></span>
+                                    <h4 class="title">Benefits</h4>
+                                    <span>Mainnet launch</span>
+                                    <span>Centralized exchange launch</span>
+                                    <span>Public incentivize testnet</span></div>
+                            </div>
+                            <div class="bt-roadmap-item">
+                                <span class="roadmap-title">Mid of Q7 2023</span>
+                                <div class="roadmap-content">
+                                    <span class="dot"></span>
+                                    <h4 class="title">Operational</h4>
+                                    <span>SubQuery launches its <br> own parthian</span>
+                                    <span>SubQuery Foundation</span></div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- </section> -->
+
+
+ 
+<section class="app-section">
+    <div class="app-text">
+        <a href="#">DOWNLOAD OUR MOBILE APP</a>
+        <h1>You Can Trading, Control, Buy And Sell From Your Mobile</h1>
+        <p>The World's 1st Trading Platform That Offers Rewards and The platform helps investors to make easy</p>
+        <div class="app-buttons">
+            <a href="#"><img src="/home_asset/images/App Store_btn01.png" alt="App Store" width="20"> App Store</a>
+            <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play" width="20"> Google Play</a>
+        </div>
+    </div>
+    <div class="app-image">
+        <img src="/home_asset/images/hodling_img.png" alt="Mobile App Preview">
+    </div>
+</section>
+
+    <section >
+        <div class="section">
+            <div class="phone">
+                <img src="/home_asset/images/dopin_img.png" alt="Dashboard Phone UI">
+            </div>
+
+            <div class="text-box">
+                <h3>EASY DASHBOARD</h3>
+                <h1>Best <span>Dashboard</span></h1>
+
+                <ul>
+                    <li>Easy Dashboard</li>
+                    <li>Fast 24 Customer services</li>
+                    <li>Easy Deposit</li>
+                    <li>Instant Withdraw</li>
+                </ul>
+
+                <a class="login-btn" href="#">LOGIN</a>
+            </div>
+        </div>
+
+        <div class="contact">
+            <h2>Contact HunbleFX</h2>
+
+            <p class="contact-rou">HunbleFX is owned and operated by Traders Global Group Incorporated</p>
+            <small>Registration No: 0265109-1</small>
+        </div>
+    </section>
+
+   <main class="wrapper">
+    <section class="icons-row" aria-hidden="true">
+      <div class="icon-item">
+        <div class="icon-circle">
+          <!-- envelope svg -->
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="4" width="20" height="16" rx="2" fill="#ffb03b"/><path d="M3 6l9 6 9-6" stroke="#081616" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <a href="mailto:ojenima150@gmail.com">
+        <span class="icon-label">info@HunbleFX.net</span>
+        </a>
+      </div>
+
+      <div class="dotted" aria-hidden="true"></div>
+
+      <div class="icon-item">
+        <div class="icon-circle">
+          <!-- phone svg -->
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" fill="#1f2130"/><path d="M15.5 14.5c-1 1-2 1.2-3 1.2s-2-.2-3-1.2c-1-1-1.6-2.5-1.6-4 0-1.5.8-2.9 1.8-3.8" stroke="#ff2b84" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="icon-label">+15302768390</span>
+      </div>
+
+      <div class="dotted" aria-hidden="true"></div>
+
+      <div class="icon-item">
+        <div class="icon-circle">
+          <!-- pin svg -->
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2c2.8 0 5 2.2 5 5 0 4-5 11-5 11s-5-7-5-11c0-2.8 2.2-5 5-5z" fill="#0093c2"/><circle cx="12" cy="7" r="1.8" fill="#041523"/></svg>
+        </div>
+        <span class="icon-label">9131 Keele Street, Vaughan, Ontario, ON<br>L4K 2N, Canada.</span>
+      </div>
+    </section>
+   </main>
+
+
+  
+<div class="section-wrap">
+  <section class="contact-panel">
+    <div class="contact-card">
+
+      <form>
+        <div class="contact-row">
+          <input type="text" placeholder="Enter your Name" required>
+          <input type="email" placeholder="Enter your email" required>
+        </div>
+
+        <textarea placeholder="Enter your message" required></textarea>
+
+        <div class="contact-actions">
+          <button class="btn-send" type="submit">SEND MESSAGE</button>
+        </div>
+      </form>
+
+      <div class="panel-footer">
+        <div class="divider"></div>
+
+        <!-- Hover arrow -->
+        <div class="up-circle" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 8l-6 6h12l-6-6z" fill="#fff"></path>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+
+    
+
+</section>
+</div>
+  
+
+  <hr>
+
+<section >
+    <footer class="site-footer">
+      <div>Copyright © 2025 HunbleFX All Rights Reserved.</div>
+
+      <div class="footer-links">
+        <a href="#">Terms and conditions</a>
+        <a href="#">Privacy policy</a>
+        <a href="#">Login / Signup</a>
+      </div>
+    </footer>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+<!--=========== main javascript ==============-->
+
+<script src="/js/script.js"></script>
+</body>
+</html>

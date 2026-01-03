@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Download Successful</title>
+
+   <style>
+       
+            body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            }
+
+            .success-container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            }
+
+            h2 {
+            color: #28a745;
+            margin-bottom: 10px;
+            }
+
+            p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            }
+
+            a {
+            display: inline-block;
+            margin-top: 15px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+            font-weight: 600;
+            }
+
+            a:hover {
+            background-color: #0056b3;
+            }
+
+            .footer {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #777;
+            }
+   </style>
+
+</head>
+
+<body>
+  <div class="success-container">
+    <h2>✅ Download Successful!</h2>
+
+    <p>Thank you for downloading your project.</p>
+
+    <p>
+      Please take a moment to rate and reference my work —
+      your feedback helps other hires see the quality of what I deliver.
+    </p>
+
+    <a id="rateLink" href="/rate">Rate My Work</a>
+
+    <div class="footer">
+      Appreciate your time and support 🙌
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const project = params.get('project');
+
+    if (project) {
+      document.getElementById('rateLink').href = `/rate?project=${project}`;
+    }
+  </script>
+</body>
+</html>

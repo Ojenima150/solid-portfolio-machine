@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Page</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/admin.css">
+
+</head>
+<body>
+  
+  <header class="navbar">
+      <div class="logo">OJ.Rapheal<span class="accent">.</span></div>
+
+          <nav>
+              <ul class="nav-links">
+                  <li><a href="/">Home</a></li>
+                  <li><h2 class="topup">Admin Panel</h2></li>
+              </ul>
+          </nav>
+
+    <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-size:0.9rem;">
+            <strong><%= adminEmail %></strong>
+        </span>
+
+        <!-- Logout POST -->
+        <form method="post" action="/admin/logout">
+            <button type="submit"
+                style="background:#c00;color:#fff;border:0;padding:6px 10px;border-radius:4px;cursor:pointer;">
+                Logout
+            </button>
+        </form>
+
+        <button id="themeToggle">🌙</button>
+    </div>
+</header>
+
+  <main class="admin-content">
+      <h1>Admin Dashboard</h1>
+      <p>Welcome to the admin panel. Here you can manage your application.</p>
+      <p>Add more admin functionalities here</p>
+  </main> 
+      
+  <!--=====1. =========== // Experience.ejs -->
+    <div class="card">
+        <h3>Add Work Experience</h3>
+        <input type="text" id="expTitle" placeholder="Title">
+        <input type="text" id="expCompany" placeholder="Company">
+        <input type="text" id="expStart" placeholder="Start Date">
+        <input type="text" id="expEnd" placeholder="End Date">
+        <textarea id="expDesc" placeholder="Description"></textarea>
+        <button onclick="addExperience()">Add</button>
+      </div>
+
+  <!-- ====2. =============// Add Skill ... Skills.ejs -->
+      <div class="card">
+        <h3>Add Skill</h3>
+        <input type="text" id="skillName" placeholder="SkiName">
+        <button onclick="addSkill()">Add skill</button>
+     </div>
+
+     <!-- <h3>Manage Core Skills</h3> -->
+    <!-- <div id="skillsList">Loading...</div> -->
+  
+    <div class="add-section">
+      <h3>Add New Category</h3>
+      <input id="newName" placeholder="Category (e.g. Languages & Frameworks)" />
+      <input id="newLevel" placeholder="Items (e.g. Python, SQL, Flask...)" />
+      <button id="addSkillBtn">Add CORE Skill</button>
+    </div>
+
+  <!-- =====3. ==========Add my Project . Project.ejs -->
+  <div class="card">
+      <h3>Add my Project</h3>
+        <input type="text" id="projTitle" placeholder="Title">
+        <textarea id="projDesc" placeholder="Description"></textarea>
+        <input type="text" id="projGithub" placeholder="GitHub Link">
+        <input type="text" id="projLive" placeholder="Live Link">
+        <button onclick="addProject()">Add</button>
+  </div>
+
+      <!-- ====4. ============ Add My Certificate ... Certificate.ejs -->
+    <div class="card">
+      <h3>Add Certificate</h3>
+
+      <form id="certificateForm">
+        <input type="text" id="certTitle" name="title" placeholder="Certificate Title" required>
+        <input type="text" id="certInstitution" name="institution" placeholder="Institution" required>
+        <input type="file" id="certImage" name="image" accept="image/*" required>
+        <input type="text" id="certType" name="type" placeholder="Type (Optional)">
+        <input type="text" id="certEndDate" name="end_date" placeholder="End Date (Optional)">
+        <input type="text" id="certLink" name="link" placeholder="Link (Optional)">
+        <button type="submit">Add Certificate</button>
+      </form>
+    </div>
+
+<!-- ====5. ====== downloadproject ========== -->
+ <div class="card">
+      <h3>upload clicnt Work</h3>
+    <form id="uploadForm" enctype="multipart/form-data">
+
+      <label>Project Name:</label>
+      <input type="text" name="projectName" required>
+
+      <label>Hire Name:</label>
+      <input type="text" name="hireName" required>
+
+      <label>Hire Email:</label>
+      <input type="email" name="hireEmail" required>
+
+      <label>Select Folder:</label>
+      <input type="file" name="files" webkitdirectory directory multiple required>
+
+      <button type="submit">Upload Folder</button>
+    </form>
+
+    <div id="message"></div>
+
+  </div>  
+
+            <!--======7. ========= home page of about -->
+
+<h3 style="justify-content: center; text-align: center;"> Here server for the home.ejs page of the home page such as hero and about me.</h3> 
+
+  <section>
+      <h3>Hero Image Update</h3>
+          <form id="heroForm" enctype="multipart/form-data">
+              <input type="file" name="heroImage" required />
+              <button type="submit">Upload</button>
+          </form>
+  </section>
+        
+    <form id="heroTextForm">
+      <h3>Update Portfolio Hero Text</h3>
+
+      <input type="text" name="heading" placeholder="Heading" required />
+      <input type="text" name="subheading" placeholder="Subheading" required />
+      <textarea name="description" placeholder="Description" required></textarea>
+
+      <button type="submit">Save Hero Text</button>
+    </form>
+
+    <div class="card">
+      <h3>Details Update About Me</h3>
+        <textarea id="aboutContent" placeholder="Write something about yourself..."></textarea>
+        <button onclick="updateAbout()">Update</button>
+    </div>
+
+
+
+
+
+
+
+
+
+    
+
+  <h3 style="justify-content: center; text-align: center;">HERE is the updated portfolio details and Delete </h3>
+
+  <section class="sections">
+    <h3 class="section-titlei">Contact Messages</h3>
+  
+    <table id="contactTable" class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Message</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="contactTableBody">
+        <tr><td colspan="6">Loading...</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+    <div class="section">
+      <h3>core_skills</h3>
+      <div id="cSkills">Loading...</div>
+    </div>
+  
+    <div class="section">
+      <h3>Skills</h3>
+      <div id="skillsList">Loading...</div>
+    </div>
+  
+    <div class="section">
+      <h3>Experience</h3>
+      <div id="expList">Loading...</div>
+    </div>
+  
+    <div class="section">
+      <h3>Projects</h3>
+      <div id="projList">Loading...</div>
+    </div>
+  
+    <div class="section">
+      <h3>Certificates</h3>
+      <div id="certList">Loading...</div>
+    </div>
+     
+    <div class="section">
+      <h3>download project</h3>
+      <div id="downprjetList">Loading...</div>
+    </div>
+
+    <!-- =================== RATINGS =================== -->
+     <!-- RATING SECTION -->
+    <section>
+      <h3>Client Ratings</h3>
+      <div id="ratingList">Loading ratings...</div>
+    </section>
+  
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ========================|MAIN JAVASCRIPT |====== -->
+
+<!-- 1============= Experience -->
+  
+  <script>
+      async function addExperience() {
+        const res = await fetch('/admin/api/experience', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: expTitle.value,
+            company: expCompany.value,
+            start: expStart.value,
+            end: expEnd.value,
+            desc: expDesc.value
+          })
+        });
+        alert('Experience added');
+      }
+  </script>
+
+<!-- 2.================= Add skills  -->
+  <script>
+    async function addSkill() {
+      const skillNameInput = document.getElementById('skillName');
+
+      if (!skillNameInput.value.trim()) {
+        alert('Skill name required');
+        return;
+      }
+
+      await fetch('/admin/api/skill', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: skillNameInput.value
+        })
+      });
+
+      alert('Skill added');
+      skillNameInput.value = '';
+    }
+  </script>
+
+ <!-- 3. ========= Core Skills ========== -->
+    
+  <script>
+    document.getElementById('addSkillBtn').onclick = async () => {
+      const newName = document.getElementById('newName');
+      const newLevel = document.getElementById('newLevel');
+
+      if (!newName.value.trim() || !newLevel.value.trim()) {
+        alert('Both fields are required');
+        return;
+      }
+
+      const res = await fetch('/admin/api/core-skills', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          category: newName.value,
+          items: newLevel.value
+        })
+      });
+
+      if (res.ok) {
+        alert('Core skill added');
+        newName.value = '';
+        newLevel.value = '';
+      } else {
+        alert('Failed to add core skill');
+      }
+    };
+  </script>
+
+<!-- 4 ================== ADD PROJECT ================== -->
+  <script>
+    async function addProject() {
+      const title = document.getElementById('projTitle').value;
+      const desc = document.getElementById('projDesc').value;
+      const github = document.getElementById('projGithub').value;
+      const live = document.getElementById('projLive').value;
+
+      if (!title || !desc) {
+        alert('Title and description are required');
+        return;
+      }
+
+      const res = await fetch('/admin/api/project', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, desc, github, live })
+      });
+
+      if (res.ok) {
+        alert('Project added');
+        document.getElementById('projTitle').value = '';
+        document.getElementById('projDesc').value = '';
+        document.getElementById('projGithub').value = '';
+        document.getElementById('projLive').value = '';
+      } else {
+        alert('Failed to add project');
+      }
+    }
+  </script>
+
+  <!-- ======5. =========== certificate  -->
+    <script>
+      document.getElementById('certificateForm').addEventListener('submit', async (e) => {
+        e.preventDefault(); // prevent normal form submission
+
+        const form = document.getElementById('certificateForm');
+        const formData = new FormData(form); // automatically includes file
+
+        const res = await fetch('/admin/api/certificate', {
+          method: 'POST',
+          body: formData // send as multipart/form-data
+        });
+
+        if (res.ok) {
+          alert('Certificate added');
+          form.reset();
+        } else {
+          const data = await res.json();
+          alert('Failed: ' + (data.error || 'Unknown error'));
+        }
+      });
+    </script>
+
+<!-- =====6 downloadproject ============ -->
+  <!-- <script>
+    const form = document.getElementById('uploadForm');
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const formData = new FormData(form);
+
+      try {
+        const res = await fetch('/admin/api/downprjet', {
+          method: 'POST',
+          body: formData
+        });
+
+        const data = await res.json();
+        document.getElementById('message').textContent =
+          data.success ? data.message : data.error;
+
+      } catch (err) {
+        console.error(err);
+        document.getElementById('message').textContent = 'Upload failed';
+      }
+    });
+  </script> -->
+
+  <script>
+    const form = document.getElementById('uploadForm');
+
+        form.addEventListener('submit', async e => {
+          e.preventDefault();
+
+          const formData = new FormData(form);
+
+          try {
+            const res = await fetch('/admin/api/downprjet', {
+              method: 'POST',
+              body: formData
+            });
+
+            const data = await res.json();
+
+            const msg = document.getElementById('message');
+            msg.textContent = data.success ? data.message : data.error;
+
+            if (data.success) {
+              form.reset(); // ✅ clears inputs + file picker
+            }
+
+          } catch (err) {
+            console.error(err);
+            document.getElementById('message').textContent = 'Upload failed';
+          }
+  });
+
+  </script>
+
+
+
+
+
+
+
+  <!-- =====hero image upload |====== -->
+  <script>
+      document.getElementById('heroForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const form = e.target;
+      const data = new FormData(form);
+
+      const res = await fetch('/admin/api/hero-image', {
+        method: 'POST',
+        body: data
+      });
+
+      const result = await res.json();
+      console.log(result);
+
+      if (result.success) {
+        alert('Hero image uploaded');
+      }
+    });
+  
+  </script>
+
+<!-- ========== about and hero for admin.ejs ========== -->
+
+<script src="/js/admin.js"></script>
+<!-- === delete js  -->
+<script src="/js/crud.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+   
+    <%- include('../../partials/footer') %>
+  
+    

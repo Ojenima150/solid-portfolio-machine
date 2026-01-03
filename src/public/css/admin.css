@@ -1,0 +1,270 @@
+/* login admin  */
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Center everything */
+
+main {
+  justify-content: center;
+  align-items: center;
+}
+
+.admin-content h1 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.admin-content p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+
+/* Login box */
+.login-container {
+  background: #ffffff;
+  padding: 30px;
+  width: 350px;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Form */
+.login-form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Inputs */
+.input-group {
+  margin-bottom: 15px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: #333;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Button */
+.login-form button {
+  width: 100%;
+  padding: 10px;
+  background: #007bff;
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.login-form button:hover {
+  background: #0056b3;
+}
+
+
+/* other admin update and kind  */
+
+/* ================= NAVBAR ================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: #1f2937;
+  color: #fff;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.logo .accent {
+  color: #3b82f6;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.nav-links a:hover {
+  color: #3b82f6;
+}
+
+.topup {
+  color: #facc15;
+}
+
+#themeToggle {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #fff;
+}
+
+/* ================= SECTIONS ================= */
+section,
+.section,
+.sections,
+.container {
+  padding: 25px;
+  margin: 25px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+
+
+h2 {
+  margin-bottom: 15px;
+  color: white;
+}
+
+ h3 {
+  margin-bottom: 15px;
+  color: rgb(37, 30, 30);
+}
+
+/* ================= FORMS ================= */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input,
+textarea,
+select {
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 14px;
+  width: 100%;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+button {
+  padding: 10px;
+  background: #2563eb;
+  border: none;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button.save {
+  background: #16a34a;
+}
+
+button.save:hover {
+  background: #15803d;
+}
+
+/* ================= CARDS ================= */
+.card {
+  margin: 25px;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+/* ================= TABLE ================= */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.admin-table th,
+.admin-table td {
+  border: 1px solid #e5e7eb;
+  padding: 10px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.admin-table th {
+  background: #1f2937;
+  color: #fff;
+}
+
+.admin-table tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+/* ================= LIST DISPLAY ================= */
+#skillsList,
+#cSkills,
+#expList,
+#projList,
+#certList,
+#ratingList {
+  padding: 15px;
+  background:wheat;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+/* ================= ADD SECTION ================= */
+.add-section {
+  margin: 25px;
+  padding: 20px;
+  background: #f3f4f6;
+  border-radius: 8px;
+}
+
+.add-section h3 {
+  margin-bottom: 10px;
+}
+
+/* ================= HEADINGS ================= */
+.h2ro {
+  color: #2563eb;
+}
+
+.section-titlei {
+  margin-bottom: 15px;
+  color: #111827;
+}
+.section-titlei .accent {
+  color: #3b82f6;
+}

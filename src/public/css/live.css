@@ -1,0 +1,168 @@
+/* =====================================================
+   UNIVERSAL CARD (USED BY skills.ejs & experience.ejs)
+   ===================================================== */
+
+.card {
+  background: linear-gradient(145deg, #2f3b33, #3a4a40); /* earthy dark */
+  border-radius: 14px;
+  padding: 2rem;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Hover effect */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+}
+
+/* =====================================================
+   TEXT COLOR (SOFT WHITE, NOT HARSH)
+   ===================================================== */
+
+.card,
+.card * {
+  color: #f1f5f2;
+}
+
+/* =====================================================
+   SKILLS GRID (AUTO APPLIES TO JS CONTENT)
+   ===================================================== */
+
+.skills-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.2rem;
+}
+
+.skills-container > div {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  text-align: center;
+  backdrop-filter: blur(2px);
+}
+
+/* =====================================================
+   CORE SKILLS LIST (INSIDE CARD)
+   ===================================================== */
+
+.card #coreSkillsList {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
+.card #coreSkillsList li {
+  background: rgba(255, 255, 255, 0.1);
+  color: #eef3ef;
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+/* =====================================================
+   EXPERIENCE ITEMS (AUTO CARD PER JOB)
+   ===================================================== */
+
+.experience-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.experience-container > div {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1.25rem;
+  border-radius: 12px;
+  line-height: 1.5;
+  backdrop-filter: blur(2px);
+}
+
+/* =====================================================
+   SECTION TITLES (KEEP EARTHY, READABLE)
+   ===================================================== */
+
+.section-title {
+  color: #dfe6e1; /* soft light earth */
+  border-left-color: #9fb39a;
+}
+.section-title::after {
+  background-color: #1e2d7d;
+}
+
+
+/* =====================================================
+   PROJECTS SECTION (SAFE, ISOLATED STYLES)
+   ===================================================== */
+
+.sec {
+  max-width: 1100px;
+  margin: 0 auto 4rem;
+  padding: 0 1.25rem;
+}
+
+/* Section title */
+.sec-title {
+  font-size: 1.9rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  color: black;
+  border-left: 4px solid #8fae9a;
+  padding-left: 0.85rem;
+}
+
+/* Projects grid */
+.projts-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.75rem;
+}
+
+/* Individual project card */
+.projts-container > div {
+  background: linear-gradient(145deg, #2f3b33, #3a4a40);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect */
+.projts-container > div:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
+}
+
+/* Project card content */
+.projts-container > div * {
+  color: #eef3ef;
+}
+
+/* Text spacing inside project cards */
+.projts-container h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.6rem;
+}
+
+.projts-container p {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  opacity: 0.9;
+}
+
+/* Optional action buttons (if present) */
+.projts-container a {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+  color: #cfe2d4;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.projts-container a:hover {
+  text-decoration: underline;
+}

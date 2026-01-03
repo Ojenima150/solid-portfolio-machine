@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan</title>
+  <link rel="stylesheet" href="/css/loans.css">
+</head>
+<body>
+
+<h1>Loan Application</h1>
+
+<div class="container">
+
+  <!-- Dynamic success/error messages -->
+  <% if (success) { %>
+    <div class="alert success"><%= success %></div>
+  <% } %>
+  <% if (error) { %>
+    <div class="alert error"><%= error %></div>
+  <% } %>
+
+  <!-- Original alert -->
+  <div class="alert">
+    You are not qualified to apply for a loan. Refer 3 or more to get qualified for a loan.
+  </div>
+
+  <form id="loanForm" method="POST" action="/loans">
+
+    <div class="row">
+      <div class="field">
+        <label>First Name</label>
+        <input type="text" name="firstName" placeholder="Enter Firstname" required>
+      </div>
+
+      <div class="field">
+        <label>Last Name</label>
+        <input type="text" name="lastName" placeholder="Enter Lastname" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Middle Name</label>
+        <input type="text" name="middleName" placeholder="Enter Middle Name">
+      </div>
+
+      <div class="field">
+        <label>Phone Number</label>
+        <input type="text" name="phone" placeholder="Enter Phone Number" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter Email Address" required>
+      </div>
+
+      <div class="field">
+        <label>Marital Status</label>
+        <select name="maritalStatus" required>
+          <option value="">Select option</option>
+          <option>Single</option>
+          <option>Married</option>
+          <option>Divorced</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Date of Birth</label>
+        <input type="date" name="dob" required>
+      </div>
+
+      <div class="field">
+        <label>Home Owner</label>
+        <select name="homeOwner">
+          <option value="">Select option</option>
+          <option>Yes</option>
+          <option>No</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Country</label>
+        <select name="country" required>
+          <option value="">Select option</option>
+          <option>Nigeria</option>
+          <option>Ghana</option>
+          <option>USA</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>City</label>
+        <input type="text" name="city" placeholder="Enter City" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Home Address</label>
+      <textarea name="homeAddress" placeholder="Enter Home Address" required></textarea>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Employment Status</label>
+        <select name="employmentStatus" required>
+          <option value="">Select option</option>
+          <option>Employed</option>
+          <option>Self-Employed</option>
+          <option>Unemployed</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Role/Job Position</label>
+        <input type="text" name="jobRole" placeholder="Enter Role/Job Position">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Income (Per Annum)</label>
+        <input type="number" name="income" placeholder="Enter Income (Per Annum)">
+      </div>
+
+      <div class="field">
+        <label>Loan Amount</label>
+        <input type="number" name="loanAmount" placeholder="Enter Loan Amount" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Loan Duration</label>
+        <select name="loanDuration" required>
+          <option value="">Select option</option>
+          <option>6 Months</option>
+          <option>1 Year</option>
+          <option>2 Years</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Loan Purpose</label>
+        <textarea name="loanPurpose" placeholder="Enter Loan Purpose" required></textarea>
+      </div>
+    </div>
+
+    <button type="submit" class="btn">Apply for Loan</button>
+  </form>
+
+</div>
+
+<script src="/js/setting.js"></script>
+</body>
+</html>

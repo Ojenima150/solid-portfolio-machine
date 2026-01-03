@@ -1,0 +1,37 @@
+<link rel="stylesheet" href="/css/live.css">
+
+    <%- include('../../partials/header') %>
+
+
+<main>
+  <section class="sec">
+    <h2 class="sec-title">Projects work</h2>
+    <div id="projectsContainer" class="projts-container"></div>
+  </section>
+</main>
+
+
+<script>
+    async function loadProjects() {
+      const res = await fetch('/api/projects');
+      const projects = await res.json();
+
+      const box = document.getElementById('projectsContainer');
+      box.innerHTML = projects.map(p => `
+        <div class="project-card">
+          <h3>${p.title}</h3>
+          <p>${p.description}</p>
+          <div class="links">
+            ${p.github ? `<a href="${p.github}" target="_blank">GitHub</a>` : ''}
+            ${p.live_link ? `<a href="${p.live_link}" target="_blank">Live</a>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    loadProjects();
+</script>
+
+
+
+    <%- include('../../partials/footer') %>

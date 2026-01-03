@@ -1,0 +1,80 @@
+<link rel="stylesheet" href="/css/live.css">
+
+
+    <style>
+      *{
+          background: #0b0f19;
+      }
+    </style>
+
+    <%- include('../../partials/header') %>
+
+
+  <main>
+      <section class="section">
+        <h2 class="section-title" style="justify-content: center; text-align: center;">.SKILLS.</h2>
+
+        <div class="card">
+          <div id="skillsContainer" class="skills-container"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title" style="justify-content: center; text-align: center;">.CORE SKILLS.</h2>
+
+        <div class="card">
+          <ul id="coreSkillsList">
+            <li>Loading...</li>
+          </ul>
+        </div>
+      </section>
+  </main>
+
+
+
+<!--============= skill js code  -->
+    <script>
+        async function loadSkills() {
+          try {
+            const res = await fetch('/api/skill');
+            const skills = await res.json();
+
+            const box = document.getElementById('skillsContainer');
+            box.innerHTML = skills.map(
+              skill => `
+                 <span class="skill-chip">${skill.name}</span>
+              `).join('');
+          } catch (err) {
+            console.error('Failed to load skills', err);
+          }
+        }
+
+        loadSkills();
+    </script>
+
+
+<!-- ============core-skills ================= -->
+  <script>
+      async function loadCoreSkills() {
+        try {
+          const res = await fetch('/api/core-skills');
+          if (!res.ok) throw new Error('Request failed');
+
+          const core = await res.json();
+
+          const ul = document.getElementById('coreSkillsList');
+          ul.innerHTML = core.map(c => `
+            <li><strong>${c.category}</strong>: ${c.items}</li>
+          `).join('');
+        } catch (err) {
+          console.error('Core skills error:', err);
+        }
+      }
+
+      loadCoreSkills();
+  </script>
+
+
+
+
+    <%- include('../../partials/footer') %>

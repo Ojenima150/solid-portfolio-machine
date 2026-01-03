@@ -1,0 +1,393 @@
+<%- include('../../partials/header') %>
+
+<title>Download Project</title>
+<style>
+   /* =====================================================
+   GLOBAL PAGE STYLES
+   ===================================================== */
+
+body {
+  background: linear-gradient(180deg, #0f1720, #0b0f19);
+  color: #e5e7eb;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Download section wrapper */
+.download {
+  background: #0b0f19;
+  padding: 2.5rem 1.25rem;
+}
+
+/* =====================================================
+   PROJECT GRID
+   ===================================================== */
+
+#projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* =====================================================
+   PROJECT CARD
+   ===================================================== */
+
+.project-card {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 1.4rem;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Hover effect */
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+}
+
+/* Highlighted project */
+.project-card.highlight {
+  border: 2px solid #6b8a7a;
+  background: rgba(107, 138, 122, 0.15);
+}
+
+/* =====================================================
+   LINKS
+   ===================================================== */
+
+a {
+  color: #9fd3b8;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #c4f1d9;
+}
+
+</style>
+
+
+
+<!-- <style>
+  .download{
+      background: #0b0f19;
+  }
+   body {
+      background: #0b0f19;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+  #projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .project-card {
+    background: #2d2c2c;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  .highlight {
+    border: 2px solid rgb(37, 90, 106);
+    background: #cabaf32b;
+  }
+  a {
+    color: green;
+    font-weight: bold;
+    text-decoration: none;
+  }
+</style> -->
+
+<main class="download">
+  <h1>📁 Download Your Completed Project</h1>
+  <div id="projects">Loading projects...</div>
+</main>
+
+
+ 
+
+<!-- <script>
+(async () => {
+  const params = new URLSearchParams(location.search);
+  const projectId = params.get('projectId');
+  const container = document.getElementById('projects');
+
+  try {
+    if (projectId) {
+      const res = await fetch('/api/downprjet/' + projectId);
+      const data = await res.json();
+
+      if (!data.success) {
+        container.innerHTML = 'Project not found';
+        return;
+      }
+
+      const p = data.project;
+      container.innerHTML = `
+        <div class="project-card highlight">
+          <h3>${p.project_name}</h3>
+          <p><strong>Client:</strong> ${p.hire_name}</p>
+          <p><strong>Email:</strong> ${p.hire_email}</p>
+
+          <a href="#" onclick="goToRefer(${p.id})">
+            ⬇ Download Project (ZIP)
+          </a>
+        </div>
+      `;
+      return;
+    }
+
+    const res = await fetch('/api/downprjet');
+    const data = await res.json();
+
+    container.innerHTML = data.projects.map(p => `
+      <div class="project-card">
+        <h3>${p.project_name}</h3>
+        <p>${p.hire_name}</p>
+        <a href="/downloadproject?projectId=${p.id}">
+          🔗 View & Download
+        </a>
+      </div>
+    `).join('');
+
+  } catch (err) {
+    container.innerHTML = 'Error loading projects';
+  }
+})();
+
+/* ✅ ADD IT HERE */
+function goToRefer(projectId) {
+  window.location.href = `/downprjet/${projectId}/refer`;
+}
+</script>  -->
+
+
+
+
+
+  <!-- <script>
+      async function downloadProject(projectId) {
+        try {
+          const res = await fetch(`/api/downprjet/${projectId}/download`);
+
+          // Handle blocked download
+          if (!res.ok) {
+            const data = await res.json();
+            alert(data.error || 'Download not allowed');
+            return;
+          }
+
+          // 1️⃣ Download ZIP
+          const blob = await res.blob();
+          const url = window.URL.createObjectURL(blob);
+
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'project.zip';
+          document.body.appendChild(a);
+          a.click();
+
+          a.remove();
+          window.URL.revokeObjectURL(url);
+
+          // 2️⃣ AFTER download → go to refer page (small delay)
+          setTimeout(() => {
+            window.location.href = `/downprjet/${projectId}/refer`;
+          }, 800);
+
+        } catch (err) {
+          alert('Download failed. Please try again later.');
+        }
+      }
+
+  </script> -->
+
+
+  <!-- ================ js main ================= -->
+
+
+   <script>
+      (async () => {
+        const params = new URLSearchParams(location.search);
+        const projectId = params.get('projectId');
+        const container = document.getElementById('projects');
+
+        try {
+          if (projectId) {
+            const res = await fetch('/api/downprjet/' + projectId);
+            const data = await res.json();
+
+            if (!data.success) {
+              container.innerHTML = 'Project not found';
+              return;
+            }
+
+            const p = data.project;
+            container.innerHTML = `
+              <div class="project-card highlight">
+                <h3>${p.project_name}</h3>
+                <p><strong>Client:</strong> ${p.hire_name}</p>
+                <p><strong>Email:</strong> ${p.hire_email}</p>
+
+                <a href="#" onclick="goToRefer(${p.id})">
+                  ⬇ Download Project (ZIP)
+                </a>
+              </div>
+            `;
+            return;
+          }
+
+          const res = await fetch('/api/downprjet');
+          const data = await res.json();
+
+          container.innerHTML = data.projects.map(p => `
+            <div class="project-card">
+              <h3>${p.project_name}</h3>
+              <p>${p.hire_name}</p>
+              <a href="/downloadproject?projectId=${p.id}">
+                🔗 View & Download
+              </a>
+            </div>
+          `).join('');
+
+        } catch (err) {
+          container.innerHTML = 'Error loading projects';
+        }
+      })();
+
+      /* ✅ ADD IT HERE */
+      // function goToRefer(projectId) {
+      //   window.location.href = `/downprjet/${projectId}/refer`;
+      // }
+
+      /* ✅ ADD IT HERE */
+      function goToRefer(projectId) {
+        if (!projectId) return;
+
+        // 1️⃣ Start the ZIP download (browser-native)
+        const downloadLink = document.createElement('a');
+        downloadLink.href = `/api/downprjet/${projectId}/download`;
+        downloadLink.style.display = 'none';
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        document.body.removeChild(downloadLink);
+
+        // 2️⃣ Redirect to refer page AFTER download starts
+        setTimeout(() => {
+          window.location.href = `/downprjet/${projectId}/refer`;
+        }, 1000);
+      }
+
+
+
+
+
+
+  </script> 
+
+
+<!-- <script>
+(async () => {
+  const params = new URLSearchParams(location.search);
+  const projectId = params.get('projectId');
+  const container = document.getElementById('projects');
+
+  try {
+    // Single project view
+    if (projectId) {
+      const res = await fetch('/api/downprjet/' + projectId);
+      const data = await res.json();
+
+      if (!data.success) {
+        container.innerHTML = 'Project not found';
+        return;
+      }
+
+      const p = data.project;
+      container.innerHTML = `
+        <div class="project-card highlight">
+          <h3>${p.project_name}</h3>
+          <p><strong>Client:</strong> ${p.hire_name}</p>
+          <p><strong>Email:</strong> ${p.hire_email}</p>
+
+
+          <a href="#" onclick="goToRefer(${p.id})">
+            ⬇ Download Project (ZIP)
+          </a>
+
+          // <a href="#" onclick="downloadProject(${p.id})">
+          //   ⬇ Download Project (ZIP)
+          // </a>
+
+
+        </div>
+      `;
+      return;
+    }
+
+    // All projects
+    const res = await fetch('/api/downprjet');
+    const data = await res.json();
+
+    container.innerHTML = data.projects.map(p => `
+      <div class="project-card">
+        <h3>${p.project_name}</h3>
+        <p>${p.hire_name}</p>
+        <a href="/downloadproject?projectId=${p.id}">
+          🔗 View & Download
+        </a>
+      </div>
+    `).join('');
+
+  } catch (err) {
+    container.innerHTML = 'Error loading projects';
+  }
+})();
+
+
+
+
+async function downloadProject(projectId) {
+  try {
+    const res = await fetch(`/api/downprjet/${projectId}/download`);
+
+    // If blocked
+    if (!res.ok) {
+      const data = await res.json();
+      alert(data.error || 'Download not allowed');
+      return;
+    }
+
+    // Convert response to file
+    const blob = await res.blob();
+    const url = window.URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'project.zip';
+    document.body.appendChild(a);
+    a.click();
+
+    a.remove();
+    window.URL.revokeObjectURL(url);
+
+  } catch (err) {
+    alert('Download failed. Please try again later.');
+  }
+}
+
+</script> -->
+
+
+
+<%- include('../../partials/footer') %>

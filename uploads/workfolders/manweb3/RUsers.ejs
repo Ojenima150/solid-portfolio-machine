@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refer users</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f7f7f7;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        
+        
+
+
+    /* MAIN copy */
+    .Ruser-ro {
+    margin-left: 15%;
+    margin-top: 90px;
+    padding: 20px;
+    width: calc(100% - 15%);
+    box-sizing: border-box;
+    }
+
+    /* PAGE TITLE */
+    .Ruser-ro h1 {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    }
+
+
+        .page-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            font-size: 26px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Referral box */
+        .referral-box {
+            background: #f2f2f2;
+            border: 1px solid #ddd;
+            padding: 14px 18px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .copy-btn {
+            background: white;
+            border: 1px solid #ccc;
+            padding: 8px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Referral ID */
+        .ref-id-box {
+            margin: 30px 0;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .ref-id-box span {
+            color: green;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #e5e5e5;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f7f7f7;
+            color: #555;
+            font-weight: 600;
+        }
+
+        /* Popup Modal */
+        .modal-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .modal-box {
+            background: white;
+            width: 350px;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.2);
+            animation: pop 0.2s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-box img {
+            width: 70px;
+            margin-bottom: 10px;
+        }
+
+        .ok-btn {
+            margin-top: 18px;
+            background: #7bd4ff;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+    </head>
+
+    <body>
+
+        <div class="Ruser-ro" >
+
+        
+            <div class="page-container">
+
+                <h2>Refer users to votatilyfx.netmunity</h2>
+
+                <p>You can refer users by sharing your referral link:</p>
+
+                <div class="referral-box" id="refLinkBox">
+                    <span id="refLinkText">https://votalityfx.net/register/?ref=y7tGhLjS</span>
+                    <button class="copy-btn" id="copyBtn">📋</button>
+                </div>
+
+                <div class="ref-id-box">
+                    or your Referral ID <br>
+                    <span>y7tGhLjS</span>
+                </div>
+
+                <h3>Your Referrals.</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Client name</th>
+                            <th>Ref. level</th>
+                            <th>Parent</th>
+                            <th>Client status</th>
+                            <th>Date registered</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td colspan="5" style="text-align:center; padding:25px; color:#777;">
+                                No referrals found
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <!-- Popup Modal -->
+            <div class="modal-bg" id="popup">
+                <div class="modal-box">
+                    <img src="https://i.imgur.com/0o9yF5p.png">
+                    <h2>Copied</h2>
+                    <p id="copiedText"></p>
+                    <button class="ok-btn" onclick="closePopup()">OK</button>
+                </div>
+            </div>
+            
+        </div>
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const refLink = document.getElementById("refLinkText").innerText;
+    const popup = document.getElementById("popup");
+    const copiedText = document.getElementById("copiedText");
+
+    function showPopup(text) {
+        copiedText.innerText = text;
+        popup.style.display = "flex";
+    }
+
+    window.closePopup = function () {
+        popup.style.display = "none";
+    }
+
+    const refBox = document.getElementById("refLinkBox");
+    const copyBtn = document.getElementById("copyBtn");
+
+    if (refBox) {
+        refBox.addEventListener("click", () => {
+            navigator.clipboard.writeText(refLink);
+            showPopup(refLink);
+        });
+    }
+
+    if (copyBtn) {
+        copyBtn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            navigator.clipboard.writeText(refLink);
+            showPopup(refLink);
+        });
+    }
+
+});
+</script>
+
+
+
+
+
+
+<!-- 
+        <script>
+            const refLink = document.getElementById("refLinkText").innerText;
+            const popup = document.getElementById("popup");
+            const copiedText = document.getElementById("copiedText");
+
+            function showPopup(text) {
+                copiedText.innerText = text;
+                popup.style.display = "flex";
+            }
+
+            function closePopup() {
+                popup.style.display = "none";
+            }
+
+            // Click box to copy
+            document.getElementById("refLinkBox").addEventListener("click", () => {
+                navigator.clipboard.writeText(refLink);
+                showPopup(refLink);
+            });
+
+            // Click button to copy
+            document.getElementById("copyBtn").addEventListener("click", (event) => {
+                event.stopPropagation(); 
+                navigator.clipboard.writeText(refLink);
+                showPopup(refLink);
+            });
+        </script> -->
+
+    </body>
+</html>

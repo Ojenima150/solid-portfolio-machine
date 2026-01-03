@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - ROJR Portfolio</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/home.css">
+
+</head>
+<body>
+    <%- include('../partials/header.ejs') %>
+  
+  <main>
+
+    <section class="hero">
+          <div class="hero-inner">
+            <div id="home">
+              <h1 id="hero-heading">Loading...</h1>
+              <h2 id="hero-subheading"></h2>
+              <p id="hero-description"></p>
+
+              <div class="cta">
+                <a class="btn-primary" href="/projects">View My Work</a>
+                <a class="btn-secondary" href="/contact">Hire Me</a>
+              </div>
+            </div>
+
+            <div class="hero-image">
+              <img
+                src="<%= hero.image_url ? hero.image_url : '/uploads/default.jpg' %>"
+                alt="Profile"
+              />
+            </div>
+          </div>
+    </section>
+
+          
+      <section class="about-section">  
+          <div id="about" class="section">
+            <h2 class="section-title">About Me</h2>
+            <!-- <h3>About</h3> -->
+            <p id="about-content">Loading latest content...</p>
+          </div>
+      </section>
+
+
+
+
+<!-- MAIN CONTENT -->
+<section id="services" class="seion ads-seion">
+  <h2 class="seion-title">Ads & Paid Media Services</h2>
+
+  <div class="conto">
+
+    <!-- HERO -->
+    <section id="ads-landing" class="seion">
+      <p>I manage Facebook, Google, and TikTok ads — campaign setup, optimization, analytics, retargeting, and reporting.</p>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="ad-services" class="seion">
+      <h2>What I Offer</h2>
+      <ul class="service-list">
+        <li>Facebook & Instagram Ads (Meta)</li>
+        <li>Google Search & Display Ads</li>
+        <li>TikTok Ads Campaign Management</li>
+        <li>Audience Targeting & Segments</li>
+        <li>Pixel / Event Tracking & Analytics</li>
+        <li>Budget Optimization & Monthly Reporting</li>
+      </ul>
+    </section>
+
+    <!-- CASE STUDIES -->
+    <section id="case-studies" class="seion">
+      <h2>Campaign Case Studies</h2>
+
+      <div class="case-study">
+        <h3>Product Launch – Facebook / Instagram Ads</h3>
+        <p><strong>Goal:</strong> Drive conversions and sales.</p>
+        <p><strong>Work:</strong> Creatives, targeting, A/B tests, optimization.</p>
+        <p><strong>Results:</strong> 2.3× ROAS, 42% lower cost per purchase.</p>
+      </div>
+
+      <div class="case-study">
+        <h3>Lead Gen – Google Search + Display</h3>
+        <p><strong>Goal:</strong> Generate high-quality leads.</p>
+        <p><strong>Work:</strong> Keywords, setup, analytics, bid strategy.</p>
+        <p><strong>Results:</strong> 200+ leads/month at $1.60 CPL.</p>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="seion">
+      <h2>Client Testimonials</h2>
+      <blockquote>"Our ROAS improved by 3× within 2 months — highly recommended!" — Client A</blockquote>
+      <blockquote>"The Google Ads campaigns brought amazing quality leads." — Client B</blockquote>
+    </section>
+
+    <!-- CTA -->
+    <section id="call-to-action" class="seion">
+      <h2>Ready to Improve Your Ads?</h2>
+      <p>
+        Want your campaigns to perform better?
+        <a class="cta-btn" href="/contact">Contact Me</a>
+      </p>
+    </section>
+
+  </div> <!-- end container -->
+</section>
+
+
+
+
+  <section class="svg-home"> 
+
+    <div class="rate">
+      <h2>⭐ Ratings & References from Clients</h2>
+      <div id="ratings">Loading...</div>
+    </div>
+
+      <div id="highlights" class="section" style="justify-content: center; text-align: center;">
+        <h2 class="section-title">Contact & Social</h2>
+        <p>Lagos, Nigeria | ☎ +2347052218308 | ✉ Ojenima150@gmail.com</p>
+        <div class="social-links" style="justify-content: center; text-align: center;">
+          <a href="https://wa.me/2347052218308" target="_blank">WhatsApp</a>
+          <a href="mailto:Ojenima150@gmail.com">Email</a>
+          <a href="https://github.com/Ojenima150" target="_blank">GitHub</a>
+          <a href="https://linkedin.com/in/ojenima90/" target="_blank">LinkedIn</a>
+          <a href="https://x.com/Ojenima150" target="_blank">X</a>
+        </div>
+      </div>
+
+  </section>
+
+</main>
+
+
+
+
+
+ <%- include('../partials/footer.ejs') %>
+   
+
+<!--==1 ============ //js for rating -->
+  <script>
+      async function loadRatings() {
+        const res = await fetch('/api/rate');
+        const ratings = await res.json();
+
+        const container = document.getElementById('ratings');
+
+        if (!ratings.length) {
+          container.innerHTML = '<p>No ratings yet.</p>';
+          return;
+        }
+
+        container.innerHTML = ratings.map(r => `
+          <div class="rating-card">
+            <strong>${r.name}</strong>
+            <div>${'⭐'.repeat(r.rating)}</div>
+            <p>${r.reference}</p>
+          </div>
+        `).join('');
+      }
+
+      loadRatings();
+</script>
+
+<!-- ============ home about and hero js ================= -->
+ <script src="/js/home.js"></script>
+
+</body>
+</html>

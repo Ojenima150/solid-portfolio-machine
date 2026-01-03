@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="80" viewBox="0 0 260 80">
+  <!-- Black Background -->
+  <rect width="260" height="80" fill="black"></rect>
+
+  <!-- Monzo Icon -->
+  <g transform="translate(10, 15) scale(0.65)">
+    <!-- Left Block -->
+    <path d="M0 0 L40 40 L0 80 L0 0" fill="#f2635f"></path>
+    <!-- Right Block -->
+    <path d="M40 40 L80 0 L80 80 L40 40" fill="#3db0a8"></path>
+  </g>
+
+  <!-- Monzo Text -->
+  <text x="100" y="55" font-family="Inter, Arial, Helvetica, sans-serif" font-weight="700" font-size="38" fill="white">
+    monzo
+  </text>
+</svg>

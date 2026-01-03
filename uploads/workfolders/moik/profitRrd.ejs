@@ -1,0 +1,78 @@
+<style>
+  /* Fix for left sidebar overlap */
+/* .roi-page {
+    height: 100vh;
+    padding: 30px;
+    margin-left: 230px; 
+} */
+
+
+.roi-page {
+    height: 100vh;
+    padding: 30px;
+    margin-left: 230px;   /* sidebar space */
+    margin-top: 80px;     /* <— ADD THIS */
+}
+
+
+/* Page title */
+.roi-page h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+/* Card */
+.roi-card {
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    overflow-x: auto;
+}
+
+/* Table */
+.roi-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.roi-table th,
+.roi-table td {
+    padding: 14px 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+</style>
+
+
+
+<div class="roi-page">
+
+    <h2>Your ROI History</h2>
+
+    <div class="roi-card">
+        <table class="roi-table">
+            <thead>
+                <tr>
+                    <th>Plan</th>    
+                    <th>Amount</th>  
+                    <th>Type</th>    
+                    <th>Date Created</th>
+                </tr>
+            </thead>
+            <tbody>
+               <!-- Example row (remove if you want empty table) -->
+                
+                <!-- <tr>
+                    <td>Basic Plan</td>
+                    <td>$500</td>
+                    <td>Daily ROI</td>
+                    <td>2025-01-09</td>
+                </tr> -->
+               
+            </tbody>
+        </table>
+    </div>
+
+</div>

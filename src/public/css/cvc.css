@@ -1,0 +1,92 @@
+/* =====================================================
+   CERTIFICATE SECTION
+   ===================================================== */
+
+.certificate-container {
+  background: linear-gradient(180deg, #2f3b33, #263029);
+  padding: 3rem 1.5rem;
+}
+
+/* Section title */
+.certificate-container h1 {
+  text-align: center;
+  color: #e8efe9;
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 2.5rem;
+  letter-spacing: 0.5px;
+}
+
+/* Certificate grid */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 280px));
+  gap: 3rem;
+  justify-content: center;
+}
+
+/* =====================================================
+   CERTIFICATE CARD
+   ===================================================== */
+
+.cert-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(6px);
+  border-radius: 16px;
+  padding: 1.1rem;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+  text-align: center;
+
+  max-width: 280px;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect */
+.cert-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
+}
+
+/* Certificate image */
+.cert-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 1rem;
+}
+
+/* Certificate title */
+.cert-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: #dfe7e1;
+}
+
+/* Certificate issuer */
+.cert-issuer {
+  font-size: 0.9rem;
+  color: #b8c6bd;
+  opacity: 0.9;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 700px) {
+  .cert-card img {
+    height: 150px;
+  }
+
+  .cert-grid {
+    gap: 2rem;
+  }
+}

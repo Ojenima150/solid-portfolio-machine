@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trading Room</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f6f6f6;
+}
+
+/* MAIN WRAPPER */
+.transaction-container {
+  margin-left: 15%;
+  margin-top: 90px;
+  padding: 20px;
+  width: calc(100% - 15%);
+  box-sizing: border-box;
+}
+
+/* PAGE TITLE */
+.transaction-container h1 {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+/* FLEX WRAPPER */
+.container {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  align-items: flex-start;
+}
+
+/* ---------------------- */
+/* CHART LEFT SECTION     */
+/* ---------------------- */
+
+.chart-header {
+  flex: 3;
+}
+
+.chart-box {
+  background: #111;
+  border-radius: 6px;
+  width: 100%;
+  height: 600px; /* fixed */
+  overflow: hidden;
+  position: relative;
+}
+
+/* TradingView iframe full sizing */
+.tradingview-widget-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  border: none;
+}
+
+/* ---------------------- */
+/* TRADE PANEL */
+/* ---------------------- */
+
+.trade-panel {
+  flex: 1.2;
+  background: #fff;
+  border-radius: 6px;
+  padding: 20px;
+  height: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border: 1px solid #eaeaea;
+}
+
+.trade-panel label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.trade-panel select,
+.trade-panel input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.trade-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-call {
+  flex: 1;
+  background: #16a34a;
+  border: none;
+  padding: 14px;
+  border-radius: 5px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-put {
+  flex: 1;
+  background: #ccc;
+  border: none;
+  padding: 14px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #22c55e;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 5px;
+  font-size: 16px;
+  width: 100%;
+  margin-top: auto;
+  cursor: pointer;
+}
+
+/* TABLE */
+.table-wrap {
+  margin-top: 25px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th {
+  background: #f0f0f0;
+  padding: 12px 8px;
+  text-align: left;
+}
+
+</style>
+</head>
+<body>
+
+<div class="transaction-container">
+
+  <h1>Trading Room</h1>
+
+  <!-- FLEX WRAPPER -->
+  <div class="container">
+
+    <!-- LEFT CHART -->
+    <div class="chart-header">
+      <div class="chart-box">
+
+        <div class="tradingview-widget-container">
+          <iframe
+            src="https://s.tradingview.com/widgetembed/?frameElementId=tv_chart&symbol=AAPL&interval=1&theme=dark&style=1&timezone=Etc/UTC&allow_symbol_change=1&hide_side_toolbar=0&save_image=1&withdateranges=1&studies=[]&height=750"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="trade-panel">
+
+      <div>
+        <label>Trade Types</label>
+        <select>
+          <option>Stocks</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Trade Asset</label>
+            <div class="form-group">
+            <select name="asset" onchange="return location.assign(`https://HunbleFX.com/change-asset?asset=${this.value}`)" id="symbol" class="form-control text-dark bg-light">
+            <option selected="" value="AAPL">
+                Apple
+            </option>
+            <option value="ADBE">
+                Adobe
+            </option>
+            <option value="ADI">Analog
+                Devices
+            </option>
+            <option value="AMD">AMD
+            </option>
+            <option value="AMT">
+                American Tower
+            </option>
+            <option value="AMZN">
+                Amazon
+            </option>
+            <option value="AXP">
+                American Express
+            </option>
+            <option value="BA">Boeing
+            </option>
+            <option value="BABA">
+                Alibaba
+            </option>
+            <option value="BIDU">
+                Baidu INC
+            </option>
+            <option value="BMY">
+                Bristol Myers
+            </option>
+            <option value="C">
+                Citigroup
+            </option>
+            <option value="CAT">
+                Caterpiller
+            </option>
+            <option value="CSCO">
+                Cisco
+            </option>
+            <option value="COST">
+                COSTCO
+            </option>
+            <option value="CL">
+                Colgate-Palmolive
+            </option>
+            <option value="CVX">
+                Chevron
+            </option>
+            <option value="DIS">
+                Disney
+            </option>
+            <option value="EBAY">
+                ebay
+            </option>
+            <option value="FB">
+                Facebook
+            </option>
+            <option value="FDX">
+                Fedex
+            </option>
+            <option value="GE">General
+                Electric
+            </option>
+            <option value="GM">General
+                Motors
+            </option>
+            <option value="GS">Goldman
+                Sachs
+            </option>
+            <option value="GOOGL">
+                Google
+            </option>
+            <option value="HD">Home
+                Depot
+            </option>
+            <option value="HON">
+                Honeywell
+            </option>
+            <option value="IBM">IBM
+            </option>
+            <option value="INTC">
+                Intel
+            </option>
+            <option value="JNJ">
+                Johnson &amp; Johnson
+            </option>
+            <option value="JPM">JP
+                Morgan
+            </option>
+            <option value="KO">Coca
+                Cola
+            </option>
+            <option value="LVS">Las
+                Vegas Sands
+            </option>
+            <option value="MA">
+                Mastercard
+            </option>
+            <option value="MCD">
+                McDonald's
+            </option>
+            <option value="MMM">3M
+                Company
+            </option>
+            <option value="MSI">
+                Motorola
+            </option>
+            <option value="MO">Altria
+                Group
+            </option>
+            <option value="MS">Morgan
+                Stanley
+            </option>
+            <option value="MRK">
+                Merck
+            </option>
+            <option value="MSFT">
+                Microsoft
+            </option>
+            <option value="NFLX">
+                Netflix
+            </option>
+            <option value="NKE">Nike
+            </option>
+            <option value="NVDA">
+                Nvidia
+            </option>
+            <option value="NVS">
+                Novartis
+            </option>
+            <option value="ORCL">
+                Oracle
+            </option>
+            <option value="PEP">
+                Pepsico
+            </option>
+            <option value="PFE">
+                Pfizer
+            </option>
+            <option value="PG">Procter
+                &amp; Gamble
+            </option>
+            <option value="RL">Ralph
+                Lauren
+            </option>
+            <option value="SNAP">
+                Snap
+            </option>
+            <option value="SBUX">
+                Starbucks
+            </option>
+            <option value="SQ">Square
+            </option>
+            <option value="TEVA">
+                Teva
+            </option>
+            <option value="TMUS">
+                T-Mobile US
+            </option>
+            <option value="TRIP">
+                TripAdvisor
+            </option>
+            <option value="TWTR">
+                Twitter
+            </option>
+            <option value="TSLA">
+                Tesla
+            </option>
+            <option value="V">Visa
+            </option>
+            <option value="VZ">
+                Verizon
+            </option>
+            <option value="XOM">Exxon
+                Mobil
+            </option>
+            <option value="CMCSA">
+                Comcast
+            </option>
+            <option value="TSM">TSMC
+            </option>
+            <option value="WMT">
+                Walmart
+            </option>
+            <option value="UNH">United
+                Health Group
+            </option>
+            <option value="BAC">Bank
+                of America
+            </option>
+            <option value="TM">Toyota
+                Motor
+            </option>
+            <option value="T">At&amp;t
+            </option>
+            <option value="ABT">Abbott
+                Labs
+            </option>
+            <option value="AMC">AMC
+            </option>
+            <option value="CEI">Camber
+                Energy
+            </option>
+            <option value="GEVO">GEVO
+                INC
+            </option>
+            <option value="BBIG">
+                Vinco Ventures Inc
+            </option>
+            <option value="ATER">
+                Aterian INC
+            </option>
+            <option value="INMD">
+                Inmode LTD
+            </option>
+            <option value="CRDF">
+                Cardiff Oncology INC
+            </option>
+            <option value="RKLB">
+                Rocket Lab USA INC
+            </option>
+            <option value="CLEU">
+                China Liberal
+            </option>
+            <option value="AEMD">
+                AETHLON MEDICAL
+            </option>
+            <option value="RWLK">
+                REWALK ROBOTICS
+            </option>
+            <option value="MRIN">
+                MARIN SOFTWARE
+            </option>
+            <option value="APT">ALPHA
+                PRO TECH
+            </option>
+        </select>
+            </div>
+      </div>
+
+      <div>
+        <label>Trade Position</label>
+        <div class="trade-buttons">
+          <button class="btn-call">CALL</button>
+          <button class="btn-put">PUT</button>
+        </div>
+      </div>
+
+      <div>
+        <label>Time (Minutes)</label>
+        <select>
+          <option>10 Minutes</option>
+          <option>15 Minutes</option>
+          <option>30 Minutes</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Amount</label>
+        <input type="number" placeholder="Enter amount in USD">
+      </div>
+
+      <p>Current Balance = $0.00</p>
+
+      <button class="btn-primary">Place Trade</button>
+
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>S/N</th>
+        <th>Type</th>
+        <th>Asset</th>
+        <th>Amount</th>
+        <th>Profit</th>
+        <th>Position</th>
+        <th>Status</th>
+        <th>Countdown</th>
+        <th>Date Created</th>
+      </tr>
+    </table>
+  </div>
+
+</div>
+
+</body>
+</html>

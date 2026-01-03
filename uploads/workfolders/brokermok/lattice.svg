@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1724"></stop>
+      <stop offset="100%" stop-color="#08111b"></stop>
+    </linearGradient>
+
+    <pattern id="lattice" patternUnits="userSpaceOnUse" width="40" height="40">
+      <rect width="40" height="40" fill="transparent"></rect>
+      <path d="M0 0 L40 0" stroke="rgba(255,255,255,0.03)" stroke-width="1"></path>
+      <path d="M0 40 L40 40" stroke="rgba(255,255,255,0.03)" stroke-width="1"></path>
+      <path d="M0 0 L0 40" stroke="rgba(255,255,255,0.03)" stroke-width="1"></path>
+      <path d="M40 0 L40 40" stroke="rgba(255,255,255,0.03)" stroke-width="1"></path>
+      <path d="M-10 10 L10 -10 M30 50 L50 30" stroke="rgba(255,255,255,0.02)" stroke-width="1"></path>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="220" fill="url(#bgGrad)"></rect>
+  <rect x="0" y="0" width="900" height="220" fill="url(#lattice)"></rect>
+  <ellipse cx="450" cy="110" rx="520" ry="160" fill="black" opacity="0.12"></ellipse>
+
+  <g transform="translate(50,40)">
+    <rect x="0" y="0" width="80" height="80" rx="14" ry="14" fill="rgba(255,255,255,0.06)"></rect>
+    <g transform="translate(12,12)">
+      <rect x="0" y="12" width="20" height="20" rx="3" ry="3" fill="#0066ff"></rect>
+      <rect x="22" y="0" width="20" height="20" rx="3" ry="3" fill="#ff1e1e"></rect>
+      <rect x="44" y="12" width="20" height="20" rx="3" ry="3" fill="#ffd300"></rect>
+      <rect x="22" y="24" width="20" height="20" rx="3" ry="3" fill="#ff1e1e"></rect>
+    </g>
+    <rect x="0" y="0" width="80" height="80" rx="14" ry="14" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"></rect>
+  </g>
+
+  <g transform="translate(160,135)">
+    <text x="0" y="0" font-family="Inter, sans-serif" font-size="64" font-weight="700" fill="#ffffff">Lattice</text>
+  </g>
+
+  <rect x="160" y="152" width="380" height="4" rx="2" fill="rgba(255,255,255,0.06)"></rect>
+</svg>

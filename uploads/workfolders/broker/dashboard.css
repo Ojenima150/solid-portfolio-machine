@@ -1,0 +1,455 @@
+/* ===================================
+   Basic Reset & Body
+=================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Inter, Roboto, Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fa;
+    color: #2c3e50;
+    font-size: 14px;
+}
+
+/* ===================================
+   TOPBAR (New Clean Version)
+=================================== */
+.topbar {
+    height: 64px;
+    background: #ffffff;
+    border-bottom: 1px solid #e6eef6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999 !important; /* FIXED */
+}
+
+.left-section {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.menu-btn {
+    font-size: 24px;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    transition: 0.2s ease;
+}
+
+.menu-btn:hover {
+    background: #f2f5f9;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f79e6;
+}
+
+/* Buttons used inside header */
+.btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+}
+
+.btn.primary {
+    background: #0f79e6;
+    color: #fff;
+}
+
+.btn.danger {
+    background: #ff4d4d;
+    color: #fff;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+/* Right Side Profile */
+.right-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    /* position: relative; */
+}
+.right-section { position: relative; }
+
+.profile-area {
+    cursor: pointer;
+}
+
+.profile-circle {
+    width: 40px;
+    height: 40px;
+    background: #e6eef6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-icon {
+    font-size: 20px;
+    color: #0a66c2;
+}
+
+/* ==========================Dropdown */
+.submenu {
+  display: none;
+  background: #ffffff;
+  border-left: 3px solid #007bff;
+  padding: 5px 0;
+  margin-left: 20px;
+}
+
+.submenu-item {
+  padding: 8px 15px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.submenu-item:hover {
+  background: #f3f3f3;
+}
+
+
+
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px); /* place just below the right-section */
+    right: 0;               /* align to the right edge of right-section */
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 10px;
+    width: 220px;           /* slightly larger than before */
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    z-index: 10001;         /* MUST be higher than .topbar (9999) */
+    transform-origin: top right;
+}
+
+
+
+
+/* Dropdown SHOWN State */
+/* optional tiny entrance (non-blocking) */
+.dropdown-enter {
+    transform: scaleY(0.95);
+    opacity: 0;
+    transition: transform .14s ease, opacity .14s ease;
+}
+.dropdown.show.dropdown-enter {
+    transform: scaleY(1);
+    opacity: 1;
+}
+
+
+.dropdown.show {
+    display: block;
+}
+
+.dropdown .name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0a66c2;
+}
+
+.dropdown .email {
+    font-size: 13px;
+    color: #7a8c99;
+    margin-bottom: 12px;
+}
+
+.drop-item {
+    display: block;
+    padding: 10px 0;
+    color: #2c3e50;
+    cursor: pointer;
+    border-bottom: 1px solid #edf2f7;
+    transition: 0.2s ease;
+}
+
+.drop-item:last-child {
+    border-bottom: none;
+}
+
+.drop-item:hover {
+    color: #0f79e6;
+}
+
+.logout {
+    color: #ff4d4d;
+    font-weight: 600;
+}
+
+/* Layout Adjustment */
+.sidebar {
+    top: 64px;
+}
+
+.main {
+    padding-top: 120px !important;
+}
+
+/* ===================================
+   Layout
+=================================== */
+.container {
+    display: flex;
+    padding-top: 80px;
+}
+
+.sidebar {
+    width: 240px; /* keep as is */
+    background: #fff;
+    border-right: 1px solid #e6eef6;
+    min-height: calc(100vh - 64px);
+    position: fixed;
+    top: 64px;
+    left: 0;
+    padding: 20px;
+    transition: 0.3s ease;
+}
+
+
+/* Mobile Sidebar Toggle Class */
+.sidebar.open {
+    left: 0;
+    display: block !important;
+}
+
+.sidebar .user {
+    color: #7a8c99;
+    margin-bottom: 18px;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.nav .item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 10px;
+    border-radius: 8px;
+    color: #6b7c8a;
+}
+
+.nav .item.active {
+    background: linear-gradient(90deg, #e9f3ff, #f6fbff);
+    color: #0d6efd;
+    font-weight: 600;
+}
+
+/* ===================================
+   Main Are adashboard-wrapper
+=================================== */
+.dashboard-wrapper {
+    /* display: flex; */
+    width: 100%;
+}
+
+.main {
+    margin-left: 240px; 
+    padding: 80px 36px 28px 36px; 
+    flex: 1;
+}
+
+.main-top5{
+    justify-content: center;
+    align-items: center;
+    
+}
+
+
+
+
+.main > .container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+.welcome {
+    margin-bottom: 18px;
+}
+
+.referral {
+    border: 2px solid #b6e0ff;
+    background: #f5fbff;
+    padding: 10px;
+    border-radius: 6px;
+    color: #0a66c2;
+}
+
+/* ===================================
+   BTC / Crypto Banner
+=================================== */
+.ticker {
+    background: #212121;
+    color: #fff;
+    padding: 20px;
+    border-radius: 6px;
+    margin: 20px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.ticker .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ticker .left {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+
+.btc-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #f7931a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #fff;
+}
+
+.price {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.change {
+    color: #4caf50;
+    font-weight: 700;
+}
+
+/* ===================================
+   Info Cards
+=================================== */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.card {
+    background: #fff;
+    padding: 18px;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(15,33,55,0.04);
+}
+
+.card .value {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.card .label {
+    color: #7b8a93;
+    margin-top: 6px;
+}
+
+/* ===================================
+   Chart Area
+=================================== */
+.chart-card {
+    background: #0f1720;
+    border-radius: 8px;
+    padding: 12px;
+    color: #fff;
+    min-height: 320px;
+}
+
+.chart-card .controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.chip {
+    background: #22262a;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+/* ===================================
+   Footer
+=================================== */
+/* footer.footer {
+    background: white;
+    color: #000;
+    padding: 15px 0;
+} */
+
+footer .copyright {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+} 
+
+
+footer.footer {
+    background: white;
+    color: #000;
+    padding: 15px 0;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+}
+
+
+
+footer .copyright p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.conuting-view0{ 
+    background-color: #000;
+}
+
+/* ===================================
+   Responsive
+=================================== */
+@media (max-width: 980px) {
+    .sidebar {
+        display: none;
+        position: fixed;
+        left: -260px;
+    }
+
+    .main {
+        margin-left: 20px;
+        padding: 100px 18px 18px 18px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

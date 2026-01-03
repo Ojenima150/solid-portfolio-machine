@@ -1,0 +1,121 @@
+<%- include('../../partials/header') %>
+
+<style>
+    .services-page {
+  padding: 3rem 1rem;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.page-title {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.services-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.service-box {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.service-box h2 {
+  margin-bottom: 1rem;
+  color: #007bff;
+}
+
+.service-box ul {
+  margin-top: 1rem;
+  padding-left: 1.2rem;
+}
+
+.service-box li {
+  margin-bottom: 0.5rem;
+}
+
+
+</style>
+
+
+
+<main class="services-page">
+
+  <h1 class="page-title">Data Services</h1>
+
+  <section class="services-wrapper">
+
+    <!-- ===== DATA ENTRY ===== -->
+    <div class="service-box" id="data-entry">
+      <h2>📊 Data Entry</h2>
+      <p>
+        Accurate, structured, and reliable data entry services
+        for business, research, and analytics.
+      </p>
+
+      <ul>
+        <li>✔ Excel & Google Sheets</li>
+        <li>✔ PDF to text conversion</li>
+        <li>✔ Data cleaning & formatting</li>
+        <li>✔ Database updates</li>
+      </ul>
+    </div>
+
+    <!-- ===== DATA SCIENCE ===== -->
+    <div class="service-box" id="data-science">
+      <h2>📈 Data Science</h2>
+      <p>
+        Transforming raw data into insights using analysis,
+        visualization, and statistical techniques.
+      </p>
+
+      <ul>
+        <li>✔ Python (Pandas, NumPy)</li>
+        <li>✔ Data visualization</li>
+        <li>✔ SQL analytics</li>
+        <li>✔ Trend & insight discovery</li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+
+<script src="/js/datasci.js"></script>
+
+<%- include('../../partials/footer') %>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <script src="/js/datasci.js"></script> -->

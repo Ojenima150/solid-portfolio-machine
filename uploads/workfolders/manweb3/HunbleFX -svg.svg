@@ -1,0 +1,38 @@
+<svg width="800" height="350" viewBox="0 0 1440 350" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <!-- Night gradient -->
+    <linearGradient id="nightGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f2027; stop-opacity:1"></stop>
+      <stop offset="100%" style="stop-color:#203a43; stop-opacity:1"></stop>
+    </linearGradient>
+    <!-- Glow effect for logo -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#ffffff"></feDropShadow>
+    </filter>
+  </defs>
+
+  <!-- Background wave -->
+  <path fill="url(#nightGrad)" d="M0,0 L0,250 Q720,350 1440,250 L1440,0 Z"></path>
+
+  <!-- Stars -->
+  <circle cx="100" cy="50" r="1.5" fill="white"></circle>
+  <circle cx="300" cy="80" r="2" fill="white"></circle>
+  <circle cx="500" cy="30" r="1" fill="white"></circle>
+  <circle cx="700" cy="60" r="1.8" fill="white"></circle>
+  <circle cx="900" cy="40" r="1.2" fill="white"></circle>
+  <circle cx="1100" cy="70" r="2" fill="white"></circle>
+  <circle cx="1300" cy="50" r="1.5" fill="white"></circle>
+
+  <!-- Logo group (centered) -->
+  <g transform="translate(720, 175)" filter="url(#glow)">
+    <!-- Abstract logo icon -->
+    <rect x="-50" y="-24" width="24" height="48" fill="#ffffff"></rect>
+    <rect x="-18" y="-24" width="24" height="48" fill="#ffffff"></rect>
+    <rect x="14" y="-24" width="24" height="48" fill="#ffffff"></rect>
+    
+    <!-- HunbleFX text -->
+    <text x="60" y="12" text-anchor="start" fill="white" font-size="48" font-family="Arial, Helvetica, sans-serif">
+      HunbleFX
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<!-- <- include('../../partials/header') %>
+
+<title>Uploaded Hire Projects</title>
+
+<div id="projectDetail"></div>
+
+<script>
+(async function(){
+  const params = new URLSearchParams(location.search);
+  const id = params.get('projectId');
+  if (!id) return;
+  const res = await fetch('/api/projects/' + id);
+  const data = await res.json();
+  if (data.success && data.project) {
+    const p = data.project;
+    document.getElementById('projectDetail').innerHTML = `
+      <h2>${p.project_name}</h2>
+      <p>Client: ${p.hire_name} (${p.hire_email})</p>
+      <pre>${JSON.stringify(p.files, null, 2)}</pre>
+    `;
+  }
+})();
+</script>
+
+<- include('../../partials/footer') %>
+
+
+
+
+ -->

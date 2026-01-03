@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investment Plans</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f8f9fa;
+    margin: 0;
+    padding: 0;
+  }
+
+  .container {
+    height: 80vh;
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 20px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .message {
+    text-align: center;
+    padding: 10px;
+    margin-bottom: 20px;
+    display: none;
+    font-weight: bold;
+    border-radius: 5px;
+  }
+
+  .message.failed {
+    color: #721c24;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+  }
+
+  .message.success {
+    color: #155724;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+  }
+
+  /* === EXACT 3 ROWS × 2 COLUMNS === */
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(3, 500px);
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .plan {
+    background: #fff;
+    border: 1px solid #e6eef6;
+    border-radius: 5px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    text-align: center;
+  }
+
+  .plan h2 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .plan .price {
+    font-size: 2rem;
+    margin: 10px 0;
+  }
+
+  .plan .details {
+    text-align: left;
+    margin: 10px 0;
+    font-size: 0.9rem;
+  }
+
+  .plan button {
+    background: #007bff;
+    color: white;
+    padding: 10px;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 1rem;
+  }
+
+  .plan button:hover {
+    background: #0056b3;
+  }
+</style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div id="message" class="message failed"></div>
+
+    <div class="plans">
+
+      <!-- Starter -->
+      <div class="plan" data-min="500">
+        <h2>Starter</h2>
+        <div class="price">$500</div>
+        <div class="details">
+          <p>Minimum Possible Deposit: $500</p>
+          <p>Maximum Possible Deposit: $999</p>
+          <p>Minimum Return: $597</p>
+          <p>Maximum Return: $900</p>
+          <p>Gift Bonus: $5</p>
+          <p>Duration: 24 Hours</p>
+        </div>
+        <button>Join plan</button>
+      </div>
+
+      <!-- Premium -->
+      <div class="plan" data-min="1000">
+        <h2>Premium</h2>
+        <div class="price">$1,000</div>
+        <div class="details">
+          <p>Minimum Possible Deposit: $1000</p>
+          <p>Maximum Possible Deposit: $4999</p>
+          <p>Minimum Return: $1297</p>
+          <p>Maximum Return: $2000</p>
+          <p>Gift Bonus: $10</p>
+          <p>Duration: 1 Month</p>
+        </div>
+        <button>Join plan</button>
+      </div>
+
+      <!-- Professional -->
+      <div class="plan" data-min="5000">
+        <h2>Professional</h2>
+        <div class="price">$5,000</div>
+        <div class="details">
+          <p>Minimum Possible Deposit: $5000</p>
+          <p>Maximum Possible Deposit: $9999</p>
+          <p>Minimum Return: $6097</p>
+          <p>Maximum Return: $12000</p>
+          <p>Gift Bonus: $25</p>
+          <p>Duration: 2 Months</p>
+        </div>
+        <button>Join plan</button>
+      </div>
+
+      <!-- Bronze -->
+      <div class="plan" data-min="10000">
+        <h2>Bronze</h2>
+        <div class="price">$10,000</div>
+        <div class="details">
+          <p>Minimum Possible Deposit: $10000</p>
+          <p>Maximum Possible Deposit: $19999</p>
+          <p>Minimum Return: $12097</p>
+          <p>Maximum Return: $25000</p>
+          <p>Gift Bonus: $50</p>
+          <p>Duration: 3 Months</p>
+        </div>
+        <button>Join plan</button>
+      </div>
+
+      <!-- Gold -->
+      <div class="plan" data-min="20000">
+        <h2>Gold</h2>
+        <div class="price">$20,000</div>
+        <div class="details">
+          <p>Minimum Possible Deposit: $20000</p>
+          <p>Maximum Possible Deposit: $49999</p>
+          <p>Minimum Return: $24697</p>
+          <p>Maximum Return: $50000</p>
+          <p>Gift Bonus: $75</p>
+          <p>Duration: 6 Months</p>
+        </div>
+        <button>Join plan</button>
+      </div>
+
+      <!-- Platinum -->
+      <div class="plan" data-min="50000">
+        <h2>Platinum</h2>
+        <div class="price">$50,000</div>
+        <div class="details">
+          <p>Minimum Possible Deposit: $50000</p>
+          <p>Maximum Possible Deposit: ∞</p>
+          <p>Minimum Return: $60697</p>
+          <p>Maximum Return: $200000</p>
+          <p>Gift Bonus: $100</p>
+          <p>Duration: 1 Year</p>
+        </div>
+        <button>Join plan</button>
+      </div>
+
+    </div>
+
+  </div>
+<!-- 
+<script>
+  // Simulated user balance
+  let userBalance = 15000;
+
+  const messageEl = document.getElementById('message');
+  const buttons = document.querySelectorAll('.plan button');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.plan');
+      const minDeposit = Number(card.dataset.min);
+
+      if (minDeposit > userBalance) {
+        messageEl.textContent = "Failed! Sorry, you do not have enough balance to buy this plan.";
+        messageEl.className = "message failed";
+      } else {
+        messageEl.textContent = `Success! You joined the plan with $${minDeposit}.`;
+        messageEl.className = "message success";
+        userBalance -= minDeposit;
+      }
+
+      messageEl.style.display = "block";
+    });
+  });
+</script> -->
+
+<!-- <script>
+      
+      document.querySelectorAll(".plan button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const planBox = btn.closest(".plan");
+
+        const selectedPlan = {
+          name: planBox.querySelector("h2").innerText,
+          minDeposit: planBox.dataset.min,
+          amount: planBox.querySelector(".price").innerText.replace("$", "")
+        };
+
+        // Send to backend
+        fetch("/subscribe-plan", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(selectedPlan)
+        })
+          .then(res => res.json())
+          .then(data => {
+            alert(data.message); // or redirect
+            window.location.href = "/dashboard"; // optional
+          });
+      });
+    });
+
+</script> -->
+
+
+<script>
+  let userBalance = 15000;
+
+  const messageEl = document.getElementById('message');
+  const buttons = document.querySelectorAll('.plan button');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const planBox = btn.closest(".plan");
+
+      const selectedPlan = {
+        name: planBox.querySelector("h2").innerText,
+        minDeposit: Number(planBox.dataset.min),
+        amount: Number(planBox.querySelector(".price").innerText.replace("$", "").replace(",", ""))
+      };
+
+      // BALANCE CHECK
+      if (selectedPlan.minDeposit > userBalance) {
+        messageEl.textContent = "Failed! Sorry, you do not have enough balance to buy this plan.";
+        messageEl.className = "message failed";
+        messageEl.style.display = "block";
+        return; // STOP — do NOT send to backend
+      }
+
+      // SUCCESS MESSAGE
+      messageEl.textContent = `Success! You joined the ${selectedPlan.name} plan with $${selectedPlan.amount}.`;
+      messageEl.className = "message success";
+      messageEl.style.display = "block";
+
+      // Deduct from balance (UI only)
+      userBalance -= selectedPlan.minDeposit;
+
+      // SEND TO BACKEND
+      fetch("/subscribe-plan", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(selectedPlan)
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          // redirect if backend saved successfully
+          setTimeout(() => {
+            window.location.href = "/dashboard";
+          }, 1000);
+        } else {
+          alert("Server error: " + data.message);
+        }
+      })
+      .catch(err => console.error(err));
+
+    });
+  });
+</script>
+
+</body>
+</html>

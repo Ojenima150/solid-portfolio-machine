@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HunbleFX — Dashboard Mock</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+
+<body>
+
+  <!--=========================== Topbar -->
+
+<header class="topbar">
+  <div class="left-section">
+    <div class="menu-btn">&#9776;</div>
+    <div class="logo">HunbleFX</div>
+    <button class="btn primary">Fund your Account</button>
+    <button class="btn danger">Withdraw Funds</button>
+  </div>
+
+  <div class="right-section">
+    <div class="profile-area" id="profileToggle">
+      <div class="profile-circle">
+        <span class="profile-icon">&#128100;</span>
+      </div>
+    </div>
+
+    <div class="dropdown" id="dropdownMenu">
+      <h4 class="name"><%= user.username %></h4>
+      <p class="email"><%= user.email %></p>
+
+      <a class="drop-item">Account Settings</a>
+      <a class="drop-item" >Deposit</a>
+      <a class="drop-item">Withdraw</a>
+      <a class="drop-item" data-load="subscribe">Buy Plan</a>
+
+      <!-- <a class="drop-item"  href="/subscribe">Buy Plan</a> -->
+      <a class="drop-item logout" href="/auth/logout">Logout</a>
+    </div>
+  </div>
+</header>
+
+
+
+<div class="dashboard-wrapper"> 
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="user"><%= user.username %><br/><small style="color:#b7cad6">Account Settings</small></div>
+        <nav class="nav">
+          <div class="item active" data-load="home">🏠 Dashboard</div>
+
+          <div class="item" data-load="profitRrd">📈 Profit Record</div>
+          <div class="item" data-load="TrHistory">💳 Transactions history</div>
+          <div class="item" data-load="TradRom">💬 Trading Room</div>
+          <div class="item" data-load="CrExh">₿ Crypto Exchange</div>
+          <div class="item" data-load="Tradcopy">🤝 Copy Trading</div>
+
+          <div class="item invest-toggle" data-load="invest">📊 Invest</div>
+            <div class="submenu invest-submenu">
+              <div class="submenu-item" data-load="subscribe">🔔Subscribe to a Plan</div>
+            </div>
+
+          <div class="item" data-load="RUsers">🔗 Refer Users</div>
+          <div class="item" data-load="loans">💸 Loan Applications</div>
+          <div class="item" data-load="Help_Supp">❓ Help/Support</div>
+        </nav>
+        <div style="position:absolute;bottom:20px;left:20px;color:#9fb0be;font-size:12px">HunbleFX mock • 2025</div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-top5" id="content-area">
+          <div class="dashboard-content">
+             <%- include('./partials/home', { user: user }) %>
+          </div>
+      </main>
+
+</div>
+
+
+  <!-- Footer -->
+  <footer class="footer bg-white text-dark">
+    <div class="container-fluid">
+      <div class="text-center row copyright text-align-center">
+        <p>All Rights Reserved &copy; HunbleFX 2023</p>
+      </div>
+    </div>
+  </footer>
+
+
+
+  <!-- javascript for dashboard -->
+  <script src="/js/dashboard.js"></script>
+  
+
+
+
+  <script>
+    const items = document.querySelectorAll('.nav .item');
+    const content = document.getElementById('content-area');
+
+    items.forEach(item => {
+      item.addEventListener('click', () => {
+        const page = item.dataset.load; // 'home' or 'loans'
+
+        fetch(`/${page}`)
+          .then(res => res.text())
+          .then(html => {
+            content.innerHTML = html;
+            // optionally update active class
+            items.forEach(i => i.classList.remove('active'));
+            item.classList.add('active');
+          });
+      });
+    });
+  </script>
+
+</body>
+</html>

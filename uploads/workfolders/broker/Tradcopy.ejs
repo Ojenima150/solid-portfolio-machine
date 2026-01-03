@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Copy Experts</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* MAIN copy */
+.main-copy {
+  margin-left: 15%;
+  margin-top: 90px;
+  padding: 20px;
+  width: calc(100% - 15%);
+  box-sizing: border-box;
+}
+
+/* PAGE TITLE */
+.main-copy h1 {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+    .tabs {
+        display: flex;
+        background: white;
+        padding: 10px 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        text-align: center;
+        justify-content: center;
+    }
+
+    .tab {
+        padding: 10px 20px;
+        cursor: pointer;
+        margin-right: 10px;
+        border-radius: 5px;
+        font-weight: bold;
+        color: #555;
+    }
+
+    .active {
+        background: #007bff;
+        color: white !important;
+    }
+
+    .content {
+        display: none;
+        padding: 20px;
+    }
+
+    .show {
+        display: block;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        margin-top: 15px;
+    }
+
+    th, td {
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+        text-align: left;
+    }
+
+    th {
+        background: #fafafa;
+        font-weight: bold;
+    }
+
+    .btn {
+        background: #007bff;
+        padding: 5px 12px;
+        border-radius: 4px;
+        border: none;
+        color: white;
+        cursor: pointer;
+    }
+
+    .btn:hover {
+        background: #0056b3;
+    }
+</style>
+</head>
+<body>
+
+    <div class="main-copy ">
+        <!-- TABS -->
+         <h1>Copy Experts</h1>
+
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('all')">All Experts</div>
+            <div class="tab" onclick="showTab('your')">Your Experts</div>
+        </div>
+
+        <!-- LEFT SECTION -->
+        <div id="all" class="content show">
+            <h2>All Experts</h2>
+
+            <table>
+                <tr>
+                    <th>S/N</th>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Win Rate</th>
+                    <th>Profit Rate</th>
+                    <th>Action</th>
+                </tr>
+
+                <tr>
+                    <td>1</td>
+                    <td></td>
+                    <td>Jonah Resty</td>
+                    <td>100</td>
+                    <td>100</td>
+                    <td><button class="btn">Follow</button></td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td></td>
+                    <td>Katie Stockton, CMT</td>
+                    <td>86</td>
+                    <td>15</td>
+                    <td><button class="btn">Follow</button></td>
+                </tr>
+
+                <!-- Continue adding your rows here -->
+            </table>
+        </div>
+
+        <!-- RIGHT SECTION -->
+        <div id="your" class="content">
+            <h2>Your Experts</h2>
+
+            <table>
+                <tr>
+                    <th>S/N</th>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Win Rate</th>
+                    <th>Profit Rate</th>
+                    <th>Action</th>
+                </tr>
+
+                <tr>
+                    <td>1</td>
+                    <td></td>
+                    <td>Sample Expert</td>
+                    <td>92</td>
+                    <td>20</td>
+                    <td><button class="btn">Unfollow</button></td>
+                </tr>
+
+            </table>
+        </div>
+    </div>
+
+<script>
+        function showTab(tabName) {
+            document.getElementById("all").classList.remove("show");
+            document.getElementById("your").classList.remove("show");
+
+            document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+
+            if (tabName === "all") {
+                document.getElementById("all").classList.add("show");
+                document.querySelector(".tab:nth-child(1)").classList.add("active");
+            } else {
+                document.getElementById("your").classList.add("show");
+                document.querySelector(".tab:nth-child(2)").classList.add("active");
+            }
+        }
+</script>
+
+</body>
+</html>

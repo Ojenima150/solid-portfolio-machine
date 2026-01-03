@@ -1,0 +1,179 @@
+/* ------------------------------
+   GLOBAL RESET
+------------------------------ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  background: #ffffff;
+  color: #000;
+  line-height: 1.7;
+}
+
+
+
+/* ------------------------------
+   HEADER (matches your structure)
+------------------------------ */
+header {
+  width: 100%;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #001021;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+header .logo img {
+  width: 150px;
+}
+
+nav ul {
+  display: flex;
+  gap: 35px;
+  list-style: none;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: rgba(199, 196, 196, 0.75);
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+nav ul li a:hover {
+  color: #008CFF;
+}
+
+.login-btn {
+  padding: 10px 24px;
+  background: #008CFF;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.login-btn:hover {
+  background: #006FCC;
+}
+
+
+
+/* ------------------------------
+   ABOUT WRAPPER
+------------------------------ */
+.about-wrapper {
+  width: 100%;
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+
+/* ------------------------------
+   SECTION TITLE
+------------------------------ */
+.about-header h1 {
+  text-align: center;
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 50px;
+  color: #0c65a8;
+}
+
+
+
+/* ------------------------------
+   CONTENT SECTIONS
+------------------------------ */
+.about-content h2 {
+  font-size: 1.45rem;
+  margin: 30px 0 12px;
+  font-weight: 600;
+  color: rgba(0,0,0,0.75); /* faded title */
+}
+
+.about-content p {
+  margin-bottom: 18px;
+  font-size: 1.02rem;
+  color: rgba(0,0,0,0.60);   /* faded text */
+  font-weight: 400;
+}
+
+
+
+/* ------------------------------
+   BACK TO TOP BUTTON
+------------------------------ */
+.back-to-top {
+  position: fixed;
+  bottom: 85px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: #002040;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+  transition: 0.2s ease;
+}
+
+.back-to-top:hover {
+  background: #00315f;
+}
+
+
+
+/* ------------------------------
+   FOOTER
+------------------------------ */
+.footer {
+  margin-top: 80px;
+  padding-top: 40px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0), #00172f);
+}
+
+.footer-line {
+  width: 85%;
+  height: 1.5px;
+  background: rgba(255,255,255,0.25);
+  margin: 0 auto;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 30px 20px 40px;
+  color: rgba(255,255,255,0.70); /* faded footer text */
+}
+
+.footer-bottom p {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  margin: 0 12px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: rgba(255,255,255,0.55); /* faded links */
+  transition: 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+}

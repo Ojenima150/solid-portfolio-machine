@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction History</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+.transaction-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    margin-left: 15%; /* Adjust percentage based on sidebar */
+    margin-top: 60px; /* Start below top navbar */
+    width: 80%; /* Remaining width after sidebar */
+    min-height: 30vh;
+}
+
+.transaction-header {
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+}
+.tabs-navigation {
+    width: 100%;
+    /* Add any additional styling for tabs here */
+}
+
+        .transaction-header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .transaction-header p {
+            opacity: 0.9;
+            font-size: 16px;
+            text-align: start;
+        }
+
+        .tabs-navigation {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 18px 20px;
+            text-align: center;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 500;
+            color: #6c757d;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-button:hover {
+            background: rgba(0, 123, 255, 0.05);
+            color: #495057;
+        }
+
+        .tab-button.active {
+            color: #007bff;
+            border-bottom: 3px solid #007bff;
+            background: white;
+        }
+
+        .tab-content {
+            padding: 0;
+        }
+
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        .transaction-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .transaction-table thead {
+            background-color: #f8f9fa;
+        }
+
+        .transaction-table th {
+            padding: 18px 20px;
+            text-align: left;
+            font-weight: 600;
+            color: #495057;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 15px;
+        }
+
+        .transaction-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid #eef0f2;
+            color: #6c757d;
+            font-size: 15px;
+        }
+
+        .transaction-table tbody tr {
+            transition: background-color 0.2s;
+        }
+
+        .transaction-table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .status-completed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-failed {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #495057;
+        }
+
+        .empty-state p {
+            font-size: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .transaction-container {
+                margin: 10px;
+                border-radius: 8px;
+            }
+            
+            .transaction-header {
+                padding: 20px;
+            }
+            
+            .transaction-header h1 {
+                font-size: 24px;
+            }
+            
+            .tabs-navigation {
+                flex-direction: column;
+            }
+            
+            .tab-button {
+                text-align: left;
+                padding: 15px 20px;
+            }
+            
+            .transaction-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .transaction-table th,
+            .transaction-table td {
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="transaction-container">
+        <div class="transaction-header">
+            <!-- <h1>Transactions on your account</h1> -->
+            <p>Transactions on your account</p>
+        </div>
+
+        <div class="tabs-navigation">
+            <button class="tab-button active" data-tab="deposits">Deposits</button>
+            <button class="tab-button" data-tab="withdrawals">Withdrawals</button>
+        </div>
+
+        <div class="tab-content">
+            <!-- Deposits Tab -->
+            <div id="deposits" class="tab-pane active">
+                <table class="transaction-table">
+                    <thead>
+                        <tr>
+                            <th>Amount</th>
+                            <th>Payment mode</th>
+                            <th>Status</th>
+                            <th>Date created</th>
+                        </tr>
+                    </thead>  
+                </table>
+            </div>
+
+            <!-- Withdrawals Tab -->
+            <div id="withdrawals" class="tab-pane">
+                <table class="transaction-table">
+                    <thead>
+                        <tr>
+                            <th>Amount requested</th>
+                            <th>Receiving mode</th>
+                            <th>Status</th>
+                            <th>Wallet Addr.</th>
+                            <th>Date created</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Robust tab switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Transaction History Script Loaded');
+            
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+            
+            // Function to switch tabs
+            function switchTab(tabId) {
+                console.log('Switching to tab:', tabId);
+                
+                // Remove active class from all buttons and panes
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                tabPanes.forEach(pane => {
+                    pane.classList.remove('active');
+                });
+                
+                // Add active class to selected button and pane
+                const selectedButton = document.querySelector(`.tab-button[data-tab="${tabId}"]`);
+                const selectedPane = document.getElementById(tabId);
+                
+                if (selectedButton && selectedPane) {
+                    selectedButton.classList.add('active');
+                    selectedPane.classList.add('active');
+                } else {
+                    console.error('Tab elements not found:', tabId);
+                }
+            }
+            
+            // Add click event listeners to tab buttons
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+                    switchTab(targetTab);
+                });
+            });
+            
+            // Initialize the first tab as active
+            if (tabButtons.length > 0) {
+                const firstTabId = tabButtons[0].getAttribute('data-tab');
+                switchTab(firstTabId);
+            }
+        });
+    </script>
+</body>
+</html>
